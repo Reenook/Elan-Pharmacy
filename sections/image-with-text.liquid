@@ -1,0 +1,257 @@
+{% comment %}
+  Section: Hero with Image (Split)
+  - Supports dynamic content blocks (heading, text, button)
+  - Fully customizable via Shopify theme editor
+{% endcomment %}
+
+
+<section class="hero-split" id="hero-split-{{ section.id }}">
+
+    <div class="hero-splitglobal-image">
+    <img 
+      src="https://cdn.shopify.com/s/files/1/0921/4761/4023/files/image3.gif?v=1761911032" 
+      alt="Unique image" 
+      class="unique" 
+    />
+  </div>
+
+  <div class="hero-split__container {% if section.settings.image_position == 'left' %}hero-split__reverse{% endif %}">
+    
+    <div class="hero-split__media">
+      {% if section.settings.image %}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: alt: section.settings.image_alt }}
+      {% endif %}
+    </div>
+
+    <div class="hero-split__content">
+      {% if section.settings.kicker != blank %}
+        <p class="hero-split__kicker">{{ section.settings.kicker }}</p>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h2 class="hero-split__heading">{{ section.settings.heading }}</h2>
+      {% endif %}
+
+      {% if section.settings.subheading != blank %}
+        <p class="hero-split__subheading">{{ section.settings.subheading }}</p>
+      {% endif %}
+
+      {% if section.settings.footnote != blank %}
+        <p class="hero-split__footnote">{{ section.settings.footnote }}</p>
+      {% endif %}
+
+      {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+        <a
+          href="{{ section.settings.button_link }}"
+          class="hero-split__button"
+          style="background: {{ section.settings.button_bg }}; color: {{ section.settings.button_text_color }};"
+        >
+          {{ section.settings.button_label }}
+        </a>
+      {% endif %}
+
+      {%- comment -%} ✅ Shopify App / Theme blocks go here {%- endcomment -%}
+      {% for block in section.blocks %}
+        {% render block %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+  <style>
+    /* =========================
+       Design tokens
+       ========================= */
+
+  .hero-splitglobal-image {
+  position: absolute;
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 20px; /* adjust as needed */
+}
+
+.hero-splitglobal-image .unique {
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  top:2843px;
+  border-radius: 12px;
+  z-index: 5;
+  display: block;
+}
+
+#hero-split-template--26169184813383__image_with_text_LCyacE {
+  position: relative;
+}
+    #hero-split-{{ section.id }} {
+      --bg: {{ section.settings.bg | default: '#FFF7F1' }};
+      --ink: {{ section.settings.ink | default: '#222222' }};
+      --muted: {{ section.settings.muted | default: '#4A4A4A' }};
+      --brand: {{ section.settings.brand | default: '#173D33' }};
+      --brand-ink: {{ section.settings.brand_ink | default: '#FFFFFF' }};
+      --radius: {{ section.settings.corner_radius | default: 20 }}px;
+      --h-size-m: {{ section.settings.heading_size_mobile | default: 32 }}px;
+      --h-size-d: {{ section.settings.heading_size_desktop | default: 48 }}px;
+      --p-size-m: {{ section.settings.text_size_mobile | default: 15 }}px;
+      --p-size-d: {{ section.settings.text_size_desktop | default: 16 }}px;
+      --foot-size: {{ section.settings.foot_size | default: 12 }}px;
+      --container-max: 88.9%;
+      --gap-m: 24px;
+      --gap-d: 48px;
+      background: var(--bg);
+    }
+
+    /* Layout */
+    #hero-split-{{ section.id }} .hero-split__container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 40px 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-m);
+    }
+
+    #hero-split-{{ section.id }} .hero-split__media {
+      order: -1;
+    }
+
+    @media (min-width: 1920px) {
+  .hero-splitglobal-image .unique {
+  width: 248px;
+  height: 248px;
+  object-fit: cover;
+  top:2843px;
+  border-radius: 12px;
+  z-index: 5;
+  display: block;
+}
+
+}
+
+    @media (min-width: 992px) {
+      
+      #hero-split-{{ section.id }} .hero-split__container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: var(--gap-d);
+      }
+      #hero-split-{{ section.id }} .hero-split__media { order: 2; }
+      #hero-split-{{ section.id }} .hero-split__content { order: 1; }
+      #hero-split-{{ section.id }} .hero-split__reverse .hero-split__media { order: 1; }
+      #hero-split-{{ section.id }} .hero-split__reverse .hero-split__content { order: 2; }
+    }
+
+    /* Typography */
+    #hero-split-{{ section.id }} .hero-split__heading {
+      color: var(--ink);
+      font-size: clamp(var(--h-size-m), 4vw, var(--h-size-d));
+      line-height: 1.15;
+      margin: 0 0 12px 0;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    #hero-split-{{ section.id }} .hero-split__kicker {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    #hero-split-{{ section.id }} .hero-split__subheading {
+      color: var(--muted);
+      font-size: clamp(var(--p-size-m), 2.2vw, var(--p-size-d));
+      line-height: 1.6;
+      margin: 0 0 12px;
+      max-width: 60ch;
+    }
+    #hero-split-{{ section.id }} .hero-split__footnote {
+      color: var(--muted);
+      opacity: .75;
+      font-size: var(--foot-size);
+      line-height: 1.5;
+      margin: 0 0 18px;
+      max-width: 65ch;
+    }
+
+    /* Buttons */
+    #hero-split-{{ section.id }} .hero-split__button {
+      display: inline-block;
+      padding: 12px 18px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform .15s ease, opacity .15s ease;
+      margin-top: 10px;
+    }
+
+    #hero-split-{{ section.id }} .hero-split__button:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    /* Image */
+    #hero-split-{{ section.id }} .hero-split__image {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+      display: block;
+      object-fit: cover;
+    }
+
+       @media (max-width: 480px) {
+        
+.hero-splitglobal-image .unique {
+
+  display:none;
+}
+      
+    }
+
+
+    @media (min-width: 600px) and (max-width: 1024px) {
+      .hero-splitglobal-image .unique {
+
+  display:none;
+}
+  
+}
+
+@media (min-width: 1024px) and (max-width: 1280px) {
+       .hero-splitglobal-image .unique {
+        width:120px;
+        height:120px;
+}
+ }
+
+
+  </style>
+
+{% schema %}
+{
+  "name": "Hero with image (split)",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Hero image" },
+    { "type": "select", "id": "image_position", "label": "Image position", "default": "right", "options": [
+      { "value": "right", "label": "Right" },
+      { "value": "left", "label": "Left" }
+    ]},
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "New" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "This is your moment for lasting change." },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Take the first step with trusted, clinically-proven care designed around you." },
+    { "type": "text", "id": "footnote", "label": "Footnote", "default": "*Prescribed only when safe and clinically appropriate." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Start your consultation" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color", "id": "button_bg", "label": "Button background", "default": "#173D33" },
+    { "type": "color", "id": "button_text_color", "label": "Button text color", "default": "#FFFFFF" }
+  ],
+  "blocks": [
+    { "type": "@theme" }
+  ],
+  "presets": [
+    { "name": "Hero with app blocks" }
+  ]
+}
+{% endschema %}

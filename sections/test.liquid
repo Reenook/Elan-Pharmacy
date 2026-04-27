@@ -1,0 +1,499 @@
+{% assign active_orders_count = 0 %}
+{% assign previous_orders_count = 0 %}
+
+{% for order in customer.orders %}
+{% if order.financial_status == 'paid' or order.financial_status == 'partially_paid' or order.financial_status == 'pending'and order.fulfillment_status != 'fulfilled'and order.cancelled == false %}
+{% assign active_orders_count = active_orders_count | plus: 1 %}
+    {% elsif order.fulfillment_status == 'fulfilled' or order.cancelled == true %}
+      {% assign previous_orders_count = previous_orders_count | plus: 1 %}
+    {% endif %}
+  {% endfor %}
+
+<section class="dashboard-with-sidebar">
+  <div class="dashboard-layout">
+    <!-- Dashboard Main -->
+    <div class="dashboard-main">
+      <div class="dashboard-header">
+      <p class="dashboard-header-title">Dashboard</p>
+      {% if shop.customer_accounts_enabled %}
+         <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="profile-icon-link" title="{% if customer %}My Account{% else %}Log In{% endif %}">
+      <span class="svg-wrapper" aria-hidden="true">
+        {{- 'icon-account.svg' | inline_asset_content -}}
+      </span>
+      {% unless customer %}
+      {% endunless %}
+    </a>
+  {% endif %}
+    </div>
+    
+      <div class="dashboard-container">
+        <div class="welcome-section">
+          <h1 class="welcome-title">Welcome Back, {{ customer.default_address.first_name | default: 'Valued Customer' }}! 👋</h1>
+          <p class="welcome-subtitle">Here's a snapshot of your wellness journey with Elan.</p>
+        </div>
+
+        <div class="dashboard-grid">
+              <div class="dashboard-column left-column">
+            {% for block in section.blocks %}
+              {% if block.type == 'orders' %}
+                <div class="dashboard-block order-block">
+                  <h3 class="block-title">{{ block.settings.section_title }}</h3>
+                  <p class="block-description">{{ block.settings.section_description }}</p>
+                  <div class="block-content">
+                    <div class="orders-grid">
+                      <div class="box-1">
+                        <p class="box-title">Active Orders</p>
+                      <p class="card-count">{{ active_orders_count }}</p>
+                      </div>
+                      <div class="box-2">
+                        <p class="box-title">Previous orders</p>
+                        <p class="card-count">{{ previous_orders_count }}</p>
+                      </div>
+                    </div>
+                    <div class="rando-box-3">
+                          <div class="box-3">
+                      <p class="rando-text">Next refill dates</p>
+                        <p class="rando-text">Atorvastatin 20mg</p>
+                          <p class="rando-text">Metformin 500mg</p>
+                    </div>
+                    </div>
+                    <a href="{{ routes.account_url }}" class="button">{{ block.settings.button_text }}</a>
+                  </div>
+                </div>
+              {% elsif block.type == 'delivery' %}
+                {% assign latest_order = customer.last_order %}
+                <div class="dashboard-block delivery-block">
+  <h3 class="block-title">
+    {{ block.settings.section_title }}
+  </h3>
+  <div class="block-content">
+    {% if latest_order and latest_order.fulfillment_status != 'fulfilled' %}
+      {% assign status = latest_order.fulfillment_status | default: 'Unfulfilled' %}
+      <p>
+        **Order #{{ latest_order.name }}**: 
+        <span class="delivery-status--{{ status | handle }}">{{ status | capitalize }}</span>.
+      </p>
+      <a href="{{ latest_order.url }}" class="button-link">View Order Details</a>
+    {% else %}
+      <p>No recent orders are currently being shipped.</p>
+    {% endif %}
+  </div>
+</div>    
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          <div class="dashboard-column right-column">
+            {% for block in section.blocks %}
+              {% if block.type == 'treatments' %}
+                <div class="dashboard-block treatment-block">
+  <h3 class="block-title">{{ block.settings.section_title }}</h3>
+  <p class="block-description">{{ block.settings.section_description }}</p>
+  
+  <div class="block-content">
+    {% assign collections_shown = '' %}
+    <ul class="treatment-list">
+      {% for order in customer.orders %}
+        {% for line_item in order.line_items %}
+          {% for collection in line_item.product.collections %}
+            {% unless collections_shown contains collection.handle %}
+              <li class="treatment-item">
+                <a href="{{ collection.url }}" class="treatment-link">
+                  {{ collection.title }}
+                </a>
+              </li>
+              {% assign collections_shown = collections_shown | append: collection.handle | append: ',' %}
+            {% endunless %}
+          {% endfor %}
+        {% endfor %}
+      {% endfor %}
+    </ul>
+
+    {% if collections_shown == '' %}
+      <p>No treatments found yet. Browse our <a href="{{ routes.collections_url }}">collections</a> to get started.</p>
+    {% endif %}
+  </div>
+</div>
+
+                
+              {% elsif block.type == 'pharmacist' %}
+                <div class="dashboard-block support-block">
+                  <h3 class="block-title">{{ block.settings.section_title }}</h3>
+                  <p class="block-description">{{ block.settings.section_description }}</p>
+                  <a href="{{ block.settings.button_link }}" class="button">{{ block.settings.button_text }}</a>
+                </div>
+                    <div class="details-section">
+          {% for block in section.blocks %}
+            {% if block.type == 'customer_details' %}
+              <div class="dashboard-block details-block">
+                <div class="spacer">
+                  <h3 class="block-title">{{ block.settings.section_title }}</h3>
+                  <a href="{{ routes.account_profile_url }}" class=" button button-secondary">Edit profile</a>
+                </div>
+                <div class="block-content">
+                  <p>Contact Details: {{ customer.default_address.phone}}</p>
+                  <p>Address:{{ customer.default_address | format_address }}</p>
+                   <p>Preferred pharmacy communication:</p>
+                  <p>Email: {{ customer.email }}</p>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+
+        <div class="cta-section">
+          {% for block in section.blocks %}
+            {% if block.type == 'consultation_cta' %}
+              <div class="cta-block">
+                <h2 class="cta-title">{{ block.settings.section_title }}</h2>
+                <div class="cta-buttons">
+                  <a href="{{ block.settings.primary_button_link }}" class="button button">{{ block.settings.primary_button_text }}</a>
+                  <a href="{{ block.settings.secondary_button_link }}" class="button button--secondary">{{ block.settings.secondary_button_text }}</a>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ===== Layout ===== */
+.treatment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.treatment-item {
+  background-color: #F8F9FA;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.treatment-link {
+  color: #193231;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.treatment-link:hover {
+  text-decoration: underline;
+}
+
+
+.dashboard-header{
+  padding:10px;
+  background-color:#FFFFFF;
+  width:100%;
+  border: solid 1px #EEEEEE;
+  justify-content:space-between;
+  align-items:center;
+  display:flex;
+  margin-bottom:10px;
+  top:0;
+  position:sticky;
+
+}
+.dashboard-header-title{
+  font-size:20px;
+  font-weight:400;
+  line-height:30px;
+  letter-spacing:0%;
+  margin:0;
+}
+.orders-grid{
+  display:grid;
+  grid-columns:auto;
+}
+.card-count{
+  font-size:26px;
+  line-height:24px;
+  font-weight:600;
+  font-family:"Poppins semibold";
+}
+.box-title{
+  font-size:14px;
+}
+.box-1{
+  background-color:#D5E6F6;
+  padding:20px;
+  border-radius:8px;
+}
+.box-2{
+  padding:20px;
+  background-color:#BFE5E4;
+  border-radius:8px;
+}
+.box-3{
+  background-color:#F0E8FF;
+  padding:20px;
+  border-radius:8px;
+  
+}
+.rando-box-3{
+  padding-bottom:10px;
+}
+
+.rando-text{
+  font-family:"Poppins";
+  font-weight:600;
+}
+.left-column{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  margin:0 auto;
+  justify-content:space-between;
+}
+.welcome-section{
+  padding-bottom:20px;
+}
+.sidebar-logo img {
+  width: 118px;
+  height: auto;
+  max-width: 100%;
+  margin:0 auto; 
+}
+.spacer{
+  display:flex;
+  flex-direction:row;
+  margin:0 auto;
+  justify-content:space-between;
+}
+.dashboard-layout {
+  display: flex;
+  align-items: flex-start;
+  min-height:100vh;
+}
+
+/* ===== Sidebar ===== */
+.sidebar-wrapper {
+  width: 250px;
+  background-color:#FFFFFF;
+  border-right: 1px solid {{ section.settings.sidebar_border_color }};
+  padding: {{ section.settings.sidebar_padding }}px;
+  min-height:100vh;
+  position:sticky;
+  top:0;
+}
+
+.sidebar-container { display: flex; flex-direction: column; gap: 2rem; }
+
+.sidebar-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid {{ section.settings.sidebar_border_color }};
+}
+
+.brand-name {
+  font-size: {{ section.settings.brand_font_size }}px;
+  font-weight: 400;
+  color: {{ section.settings.sidebar_text_color }};
+  margin: 0;
+}
+
+.brand-tagline { font-size: 12px; color: #999; margin-top: 0.25rem; }
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+   background-color:#FFFFFF;
+   height:100%;
+}
+
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  display: flex; 
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-icon img {
+  /* Ensure the image inside doesn't exceed the container */
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap:8px;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: {{ section.settings.sidebar_text_color }};
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+  background-color: {{ section.settings.sidebar_hover_bg_color }};
+}
+
+.nav-item.active {
+  background-color: {{ section.settings.sidebar_active_bg_color }};
+  color: {{ section.settings.sidebar_active_text_color }};
+  font-weight: 400;
+}
+
+/* ===== Dashboard ===== */
+.dashboard-main {
+  flex: 1;
+}
+
+.customer-dashboard, .dashboard-main {
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.dashboard-container { max-width:100%; width: 100%; margin: 0 auto; padding:0 32px; }
+.welcome-title { font-size: 36px; font-weight: 500; margin-bottom: 8px; font-family: "Plus Jakarta Sans"; }
+.welcome-subtitle { font-size: 20px; line-height: 32px; }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.dashboard-block {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  margin-bottom: 32px;
+  box-shadow: 0 6px 18px rgba(15, 23, 34, 0.04);
+  border: 1px solid rgba(15, 23, 34, 0.04);
+}
+
+.block-title { font-size: 24px; font-weight: 400; margin-bottom: 8px; }
+.block-description { font-size: 16px; margin-bottom: 12px; }
+
+.button {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: transparent;
+  cursor: pointer;
+}
+
+.button--primary { background-color: #193231; color: #DAFF9D; }
+.button--secondary { background-color: #f3f4f6; color: #111827;}
+
+.cta-block {
+  text-align: center;
+  padding: 32px 0;
+  background:linear-gradient(#EFF6FF,#F0FDF4);
+  border-radius: 10px;
+  margin-bottom:20px;
+}
+
+.cta-title { font-size: 32px; font-family: "Quincy CF";  padding-bottom:30px; font-weight:400; line-height:42px; font-family:"Quincy CF";}
+.cta-buttons { display: flex; justify-content: center; gap: 20px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .dashboard-layout { flex-direction: column;}
+  .sidebar-wrapper {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid {{ section.settings.sidebar_border_color }};
+  }
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Dashboard with Sidebar",
+  "settings": [
+    {"type": "color_scheme","id": "color_scheme","default": "scheme_1","label": "Color scheme"},
+    {"type": "image_picker","id": "image_with_text_image","label": "Image"},
+    { "type": "text", "id": "brand_name", "label": "Brand Name", "default": "Elan pharmacy" },
+    { "type": "checkbox", "id": "show_tagline", "label": "Show Tagline", "default": true },
+    { "type": "text", "id": "brand_tagline", "label": "Brand Tagline", "default": "pharmacy" },
+    { "type": "color", "id": "sidebar_bg_color", "label": "Sidebar background color", "default": "#F9FAFB" },
+    { "type": "color", "id": "sidebar_text_color", "label": "Sidebar text color", "default": "#333333" },
+    { "type": "color", "id": "sidebar_border_color", "label": "Sidebar border color", "default": "#E5E5E5" },
+    { "type": "color", "id": "sidebar_hover_bg_color", "label": "Sidebar hover background", "default": "#EAEAEA" },
+    { "type": "color", "id": "sidebar_active_bg_color", "label": "Sidebar active background", "default": "#193231" },
+    { "type": "color", "id": "sidebar_active_text_color", "label": "Sidebar active text color", "default": "#DAFF9D" },
+    { "type": "range", "id": "sidebar_padding", "label": "Sidebar Padding", "min": 8, "max": 32, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "brand_font_size", "label": "Brand Font Size", "min": 16, "max": 32, "step": 1, "unit": "px", "default": 20 }
+  ],
+  "blocks": [
+    { "type": "nav_item", "name": "Navigation Item", "settings": [
+        { "type": "text", "id": "label", "label": "Menu Label", "default": "Menu Item" },
+        { "type": "url", "id": "link", "label": "Link URL" },
+        { "type": "image_picker", "id": "image_with_text_image", "label": "Icon"},
+        { "type": "checkbox", "id": "is_active", "label": "Mark as Active", "default": false }
+      ]
+    },
+    { "type": "orders", "name": "Orders Section", "settings": [
+        { "type": "text", "id": "section_title", "label": "Section Title", "default": "Your orders" },
+        { "type": "text", "id": "section_description", "label": "Description", "default": "View active and past orders, delivery progress, and next refill dates." },
+        { "type": "text", "id": "button_text", "label": "Button Text", "default": "View details" }
+      ]
+    },
+    { "type": "delivery", "name": "Delivery Status Block", "settings": [
+        { "type": "text", "id": "section_title", "label": "Section Title", "default": "Delivery status" }
+      ]
+    },
+    { "type": "treatments", "name": "Treatments Section", "settings": [
+        { "type": "text", "id": "section_title", "label": "Section Title", "default": "Your treatments" },
+        { "type": "text", "id": "section_description", "label": "Description", "default": "Access your current treatments, dosage reminders, and prescription history." },
+        { "type": "text", "id": "button_text", "label": "Button Text", "default": "Manage Treatments" },
+        { "type": "url", "id": "button_link", "label": "Button Link" }
+      ]
+    },
+    { "type": "pharmacist", "name": "Pharmacist Support Block", "settings": [
+        { "type": "text", "id": "section_title", "label": "Section Title", "default": "Pharmacist support" },
+        { "type": "text", "id": "section_description", "label": "Description", "default": "Schedule your one-on-one session with your pharmacist for guidance or follow-up." },
+        { "type": "text", "id": "button_text", "label": "Button Text", "default": "Book a session" },
+        { "type": "url", "id": "button_link", "label": "Button Link" }
+      ]
+    },
+    { "type": "customer_details", "name": "Customer Details Block", "settings": [
+        { "type": "text", "id": "section_title", "label": "Section Title", "default": "Your details" }
+      ]
+    },
+    { "type": "consultation_cta", "name": "Consultation CTA Block", "settings": [
+        { "type": "text", "id": "section_title", "label": "Section Title", "default": "Need a top-up or a new consultation?" },
+        { "type": "text", "id": "primary_button_text", "label": "Primary Button Text", "default": "Book a consultation" },
+        { "type": "url", "id": "primary_button_link", "label": "Primary Button Link" },
+        { "type": "text", "id": "secondary_button_text", "label": "Secondary Button Text", "default": "Shop treatments" },
+        { "type": "url", "id": "secondary_button_link", "label": "Secondary Button Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dashboard with Sidebar",
+      "blocks": [
+        { "type": "nav_item", "settings": { "label": "Dashboard", "link": "/",  "is_active": true } },
+        { "type": "nav_item", "settings": { "label": "Orders", "link": "/orders", } },
+        { "type": "nav_item", "settings": { "label": "Health profile", "link": "/health-profile"} },
+        { "type": "nav_item", "settings": { "label": "Consultation", "link": "/consultation"} },
+        { "type": "nav_item", "settings": { "label": "Account", "link": "/account"} },
+        { "type": "orders" },
+        { "type": "delivery" },
+        { "type": "treatments" },
+        { "type": "pharmacist" },
+        { "type": "customer_details" },
+        { "type": "consultation_cta" }
+      ]
+    }
+  ]
+}
+{% endschema %}

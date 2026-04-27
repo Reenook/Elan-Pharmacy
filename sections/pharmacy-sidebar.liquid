@@ -1,0 +1,300 @@
+<div class="sidebar-wrapper">
+  <div class="sidebar-container">
+    <!-- Brand Header -->
+    <div class="sidebar-header">
+      <h2 class="brand-name">{{ section.settings.brand_name }}</h2>
+      {% if section.settings.show_tagline %}
+        <p class="brand-tagline">{{ section.settings.brand_tagline }}</p>
+      {% endif %}
+    </div>
+
+    <!-- Navigation Items -->
+    <nav class="sidebar-nav">
+      {% for block in section.blocks %}
+        {% if block.type == 'nav_item' %}
+          <a 
+            href="{{ block.settings.link }}" 
+            class="nav-item {% if block.settings.is_active %}active{% endif %}"
+            data-icon="{{ block.settings.icon }}"
+          >
+            <span class="nav-icon">{{ block.settings.icon }}</span>
+            <span class="nav-label">{{ block.settings.label }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </div>
+</div>
+
+<style>
+  .sidebar-wrapper {
+    height: 100vh;
+    width: 260px;
+    background-color: {{ section.settings.sidebar_bg_color }};
+    border-right: 1px solid {{ section.settings.border_color }};
+    padding: {{ section.settings.padding }}px;
+    overflow-y: auto;
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+  }
+
+  .sidebar-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .sidebar-header {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid {{ section.settings.border_color }};
+  }
+
+  .brand-name {
+    font-size: {{ section.settings.brand_font_size }}px;
+    font-weight: 600;
+    color: {{ section.settings.text_color }};
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .brand-tagline {
+    font-size: 12px;
+    color: #999;
+    margin: 0.25rem 0 0 0;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: {{ section.settings.text_color }};
+    font-size: {{ section.settings.menu_font_size }}px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .nav-item:hover {
+    background-color: {{ section.settings.hover_bg_color }};
+  }
+
+  .nav-item.active {
+    background-color: {{ section.settings.active_bg_color }};
+    color: {{ section.settings.active_text_color }};
+    font-weight: 600;
+  }
+
+  .nav-icon {
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-label {
+    display: flex;
+    align-items: center;
+  }
+
+  @media (max-width: 768px) {
+    .sidebar-wrapper {
+      width: 100%;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid {{ section.settings.border_color }};
+      padding: 1rem;
+      position: static;
+    }
+
+    .sidebar-container {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sidebar-nav {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Sidebar Navigation",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name",
+      "default": "Elan Pharmacy"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tagline",
+      "label": "Show Tagline",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "brand_tagline",
+      "label": "Brand Tagline",
+      "default": "Pharmacy"
+    },
+    {
+      "type": "color",
+      "id": "sidebar_bg_color",
+      "label": "Sidebar Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "active_bg_color",
+      "label": "Active Item Background",
+      "default": "#1B4B3E"
+    },
+    {
+      "type": "color",
+      "id": "active_text_color",
+      "label": "Active Item Text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "hover_bg_color",
+      "label": "Hover Background",
+      "default": "#F5F5F5"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#E5E5E5"
+    },
+    {
+      "type": "range",
+      "id": "brand_font_size",
+      "label": "Brand Font Size",
+      "min": 16,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "menu_font_size",
+      "label": "Menu Font Size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Sidebar Padding",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_item",
+      "name": "Navigation Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Menu Label",
+          "default": "Menu Item"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL"
+        },
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon (emoji or character)",
+          "default": "📋"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_active",
+          "label": "Mark as Active",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sidebar Navigation",
+      "blocks": [
+        {
+          "type": "nav_item",
+          "settings": {
+            "label": "Dashboard",
+            "link": "/",
+            "icon": "📊",
+            "is_active": true
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "label": "Orders",
+            "link": "/orders",
+            "icon": "📦"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "label": "Health Profile",
+            "link": "/health-profile",
+            "icon": "❤️"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "label": "Consultation",
+            "link": "/consultation",
+            "icon": "📋"
+          }
+        },
+        {
+          "type": "nav_item",
+          "settings": {
+            "label": "Account",
+            "link": "/account",
+            "icon": "👤"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

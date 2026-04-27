@@ -1,0 +1,24 @@
+{% comment %}
+  Reusable card container styling snippet
+{% endcomment %}
+
+{% stylesheet %}
+  .card-container {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "card container",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default":"card container"
+    }
+  ]
+}
+{% endschema %}

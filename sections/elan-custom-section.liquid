@@ -1,0 +1,249 @@
+{% capture children %}
+  {% content_for 'blocks' %}
+{% endcapture %}
+
+<section 
+  class="elan-custom-section {{ section.settings.custom_class }}"
+  style="
+    {% if section.settings.padding_linked %}
+      padding: {{ section.settings.padding_all }}px;
+    {% else %}
+      padding: {{ section.settings.padding_top }}px {{ section.settings.padding_inline }}px {{ section.settings.padding_bottom }}px {{ section.settings.padding_inline }}px;
+    {% endif %}
+
+    {% if section.settings.margin_linked %}
+      margin: {{ section.settings.margin_all }}px;
+    {% else %}
+      margin: {{ section.settings.margin_top }}px {{ section.settings.margin_inline }}px {{ section.settings.margin_bottom }}px {{ section.settings.margin_inline }}px;
+    {% endif %}
+  "
+>
+  <div 
+    class="elan-inner-wrapper" 
+    style="
+      width: {% if section.settings.section_width == 'page-width' %}88.9%{% else %}100%{% endif %};
+      margin: 0 auto;
+      background-color: {{ section.settings.background_color }};
+      border-radius: {{ section.settings.border_radius }}px;
+      display: flex;
+      flex-direction: {{ section.settings.content_direction }};
+      justify-content: {{ section.settings.horizontal_alignment }};
+      align-items: {{ section.settings.vertical_alignment }};
+      gap: {{ section.settings.gap }}px;
+      {% if section.settings.border == 'solid' %}border: 1px solid rgba(0,0,0,0.1);{% endif %}
+    "
+  >
+    {{ children }}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Elan Custom Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "Custom CSS Class",
+      "default": "elan-section"
+    },
+
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "content_direction",
+      "label": "Direction",
+      "options": [
+        { "value": "column", "label": "Vertical" },
+        { "value": "row", "label": "Horizontal" }
+      ],
+      "default": "column"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_alignment",
+      "label": "Horizontal alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" },
+        { "value": "space-between", "label": "Space between" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "Vertical alignment",
+      "options": [
+        { "value": "flex-start", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Bottom" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between elements",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+
+    {
+      "type": "header",
+      "content": "Width"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Width",
+      "options": [
+        { "value": "page-width", "label": "Page width (88.9%)" },
+        { "value": "full-width", "label": "Full width (100%)" }
+      ],
+      "default": "page-width"
+    },
+
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff",
+      "alpha": true
+    },
+    {
+      "type": "select",
+      "id": "border",
+      "label": "Border",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "solid", "label": "Solid" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Corner radius",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "checkbox",
+      "id": "padding_linked",
+      "label": "Link all padding sides",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "padding_all",
+      "label": "Padding (all sides)",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_inline",
+      "label": "Padding left/right",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "margin_linked",
+      "label": "Link all margin sides",
+      "default": true
+    },
+    {
+      "type": "number",
+      "id": "margin_all",
+      "label": "Margin (all sides)",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "Margin top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_inline",
+      "label": "Margin left/right",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+
+  "blocks": [
+    { "type": "@theme" },
+    { "type": "@app" },
+    { "type": "_divider" }
+  ],
+
+  "presets": [
+    {
+      "name": "Elan Custom Section",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

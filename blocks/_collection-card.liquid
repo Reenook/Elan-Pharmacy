@@ -1,0 +1,206 @@
+{% assign collection = closest.collection %}
+
+{% style %}
+  {% if request.visual_preview_mode %}
+    .collection-card { min-width: 305px; }
+  {% endif %}
+
+  /* Ensure the parent receives hover even if an overlay link sits on top */
+  .collection-card { position: relative; }
+
+  .collection-card__image-wrapper {
+  width: 100%;
+  position: relative;
+  overflow:hidden;
+  
+}
+
+
+  /* Primary image in flow – sets the wrapper height */
+  .collection-card__image--primary {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: opacity 0.6s ease-in-out; /* adjust fade speed */
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Secondary image overlays on top of primary */
+  .collection-card__image--secondary {
+    width: 100%;
+    height: auto;            /* fill wrapper height */
+    object-fit: cover;
+    transition: opacity 0.6s ease-in-out;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    opacity: 0;              /* hidden by default */
+  }
+
+  /* Hover effect – fade primary out, secondary in */
+  .collection-card:hover .collection-card__image--primary {
+    opacity: 0;
+  }
+
+  .collection-card:hover .collection-card__image--secondary {
+    opacity: 1;
+  }
+
+
+{% endstyle %}
+
+{% capture card_image %}
+  <div class="collection-card__image-wrapper">
+    {% if collection.image %}
+      <img
+        src="{{ collection.image | img_url: '600x' }}"
+        alt="{{ collection.title | escape }}"
+        class="collection-card__image--primary"
+      >
+    {% endif %}
+
+    {%- comment -%}
+      Hover image from metafield:
+      Namespace: custom
+      Key: hover_image
+      Type: File (Image)
+      Create in Admin → Settings → Custom data → Collections
+    {%- endcomment -%}
+
+    {% if collection.metafields.custom.hover_image %}
+      <img
+        src="{{ collection.metafields.custom.hover_image | img_url: '600x' }}"
+        alt="{{ collection.title | escape }}"
+        class="collection-card__image--secondary"
+      >
+    {% endif %}
+  </div>
+{% endcapture %}
+
+{% capture children %}
+  {% content_for 'blocks', closest.collection: collection %}
+{% endcapture %}
+
+{% render 'collection-card',
+  card_image: card_image,
+  children: children,
+  block: block,
+  collection: collection,
+  section: section
+%}
+
+{% schema %}
+{
+  "name": "Collection card",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "inherit_color_scheme",
+      "label": "Inherit color scheme",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "border",
+      "label": "Border style",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "solid", "label": "Solid" },
+        { "value": "dashed", "label": "Dashed" },
+        { "value": "dotted", "label": "Dotted" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Border width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "border_opacity",
+      "label": "Border opacity",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "paragraph",
+      "content": "Default image is the collection image. Hover image is set via metafield `custom.hover_image` (File → Image)."
+    },
+    {
+      "type": "select",
+      "id": "placement",
+      "label": "Placement",
+      "options": [
+        { "value": "on_image", "label": "On image" },
+        { "value": "below_image", "label": "Below image" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "horizontal_alignment",
+      "label": "Alignment",
+      "options": [
+        { "value": "flex-start", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Right" }
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "select",
+      "id": "vertical_alignment",
+      "label": "Position",
+      "options": [
+        { "value": "flex-start", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "flex-end", "label": "Bottom" }
+      ],
+      "default": "center",
+      "visible_if": "{{ block.settings.placement == 'on_image' }}"
+    },
+    {
+      "type": "range",
+      "id": "collection_card_gap",
+      "label": "Vertical gap",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 8
+    }
+  ],
+  "blocks": [
+    { "type": "_collection-card-image" },
+    { "type": "collection-title" },
+    { "type": "text" },
+    { "type": "button" },
+    { "type": "spacer" },
+    { "type": "group" }
+  ]
+}
+{% endschema %}

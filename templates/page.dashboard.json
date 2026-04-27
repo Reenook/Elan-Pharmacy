@@ -1,0 +1,147 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "color_scheme": "",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "customer_dashboard_eDUYz9": {
+      "type": "customer-dashboard",
+      "blocks": {
+        "nav_item_qYTAtL": {
+          "type": "nav_item",
+          "settings": {
+            "label": "Dashboard",
+            "link": "shopify://pages/dashboard",
+            "image_with_text_image": "shopify://shop_images/Dashboard.svg"
+          }
+        },
+        "nav_item_CHhTh6": {
+          "type": "nav_item",
+          "settings": {
+            "label": "Orders",
+            "link": "/account/orders",
+            "image_with_text_image": "shopify://shop_images/Order.svg"
+          }
+        },
+        "nav_item_xqRmFM": {
+          "type": "nav_item",
+          "settings": {
+            "label": "Health profile",
+            "link": "/health-profile",
+            "image_with_text_image": "shopify://shop_images/Health_profile.svg"
+          }
+        },
+        "nav_item_bJaiPT": {
+          "type": "nav_item",
+          "settings": {
+            "label": "Account",
+            "link": "/account/profile",
+            "image_with_text_image": "shopify://shop_images/Account.svg"
+          }
+        },
+        "nav_item_3i3een": {
+          "type": "nav_item",
+          "settings": {
+            "label": "Log out",
+            "link": "",
+            "image_with_text_image": "shopify://shop_images/log-out.svg"
+          }
+        },
+        "orders_zjyYci": {
+          "type": "orders",
+          "settings": {
+            "section_title": "Your orders",
+            "section_description": "View active and past orders, delivery progress, and next refill dates.",
+            "button_text": "View details"
+          }
+        },
+        "delivery_NFMYzb": {
+          "type": "delivery",
+          "settings": {
+            "section_title": "Delivery status"
+          }
+        },
+        "treatments_cyn8ap": {
+          "type": "treatments",
+          "settings": {
+            "section_title": "Your treatments",
+            "section_description": "Access your current treatments, dosage reminders, and prescription history.",
+            "button_text": "Manage Treatments",
+            "button_link": ""
+          }
+        },
+        "pharmacist_6LqA9C": {
+          "type": "pharmacist",
+          "settings": {
+            "section_title": "Pharmacist support",
+            "section_description": "Schedule your one-on-one session with your pharmacist for guidance or follow-up.",
+            "button_text": "Book a session",
+            "button_link": "shopify://pages/booking"
+          }
+        },
+        "customer_details_cYX967": {
+          "type": "customer_details",
+          "settings": {
+            "section_title": "Your details"
+          }
+        },
+        "consultation_cta_A3WKcJ": {
+          "type": "consultation_cta",
+          "settings": {
+            "section_title": "Need a top-up or a new consultation?",
+            "primary_button_text": "Book a consultation",
+            "primary_button_link": "shopify://pages/booking",
+            "secondary_button_text": "Shop treatments",
+            "secondary_button_link": "shopify://collections"
+          }
+        }
+      },
+      "block_order": [
+        "nav_item_qYTAtL",
+        "nav_item_CHhTh6",
+        "nav_item_xqRmFM",
+        "nav_item_bJaiPT",
+        "nav_item_3i3een",
+        "orders_zjyYci",
+        "delivery_NFMYzb",
+        "treatments_cyn8ap",
+        "pharmacist_6LqA9C",
+        "customer_details_cYX967",
+        "consultation_cta_A3WKcJ"
+      ],
+      "name": "Dashboard with Sidebar",
+      "settings": {
+        "sidebar_border_color": "#e5e5e5",
+        "sidebar_hover_bg_color": "#eaeaea",
+        "sidebar_padding": 16,
+        "image_with_text_image": "shopify://shop_images/Group_1577709624_2.png",
+        "brand_name": "Elan pharmacy",
+        "show_tagline": false,
+        "brand_tagline": "pharmacy",
+        "background_color": "#ffffff",
+        "sidebar_color": "#f7f7f7",
+        "text_color": "#111111"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "customer_dashboard_eDUYz9"
+  ]
+}

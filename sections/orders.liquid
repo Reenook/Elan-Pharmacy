@@ -1,0 +1,319 @@
+<div class="order-section">
+  <div class="order-header">
+    <div class="view-toggle">
+      <button class="view-btn active" data-view="grid">Grid view</button>
+      <button class="view-btn" data-view="list">List view</button>
+    </div>
+    <select class="status-filter">
+      <option value="">Select status</option>
+      <option value="pending">On its way</option>
+      <option value="confirmed">Confirmed</option>
+      <option value="delivered">Delivered</option>
+    </select>
+  </div>
+
+  <div class="orders-grid">
+    {% if customer and customer.orders %}
+      {% for order in customer.orders limit: 12 %}
+        <div class="order-card">
+          <div class="order-header-info">
+            <h3 class="order-number">Order {{ order.order_number }}</h3>
+            <span class="order-status {% if order.fulfillment_status == 'fulfilled' %}delivered{% elsif order.cancelled_at %}cancelled{% else %}on-way{% endif %}">
+              {% if order.fulfillment_status == 'fulfilled' %}
+                Delivered
+              {% elsif order.cancelled_at %}
+                Cancelled
+              {% else %}
+                On its way
+              {% endif %}
+            </span>
+          </div>
+          
+          <p class="order-date">Placed on {{ order.created_at | date: "%b %d, %Y" }}</p>
+          
+          <div class="order-image-placeholder"></div>
+          
+          <div class="order-total">
+            <p class="total-label">Total amount</p>
+            <p class="total-price">{{ order.total_price | money }}</p>
+            <span class="payment-badge">
+              {% if order.financial_status == 'pending' %}
+                Payment due {{ order.created_at | date: "%b %d" | date: "%d" | plus: 10 | date: "%b %d" }}
+              {% else %}
+                {{ order.financial_status }}
+              {% endif %}
+            </span>
+          </div>
+          
+          <div class="order-items">
+            <p class="items-label">Items</p>
+            <div class="items-list">
+              {% for item in order.line_items %}
+                <span class="item">{{ item.title }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          
+          <div class="order-actions">
+            {% if order.financial_status == 'pending' %}
+              <a href="{{ order.order_status_url }}" class="btn btn-primary">Pay now</a>
+            {% else %}
+              <button class="btn btn-primary" disabled>Paid</button>
+            {% endif %}
+            <button class="btn btn-secondary">Buy again</button>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="no-orders">No orders found</p>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .order-section {
+    padding: 2rem;
+    background-color: #f9fafb;
+  }
+
+  .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+  }
+
+  .view-toggle {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .view-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid #d1d5db;
+    background: white;
+    cursor: pointer;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+  }
+
+  .view-btn.active {
+    background-color: #1f2937;
+    color: white;
+    border-color: #1f2937;
+  }
+
+  .status-filter {
+    padding: 0.5rem 1rem;
+    border: 1px solid #d1d5db;
+    background: white;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .order-card {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .order-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .order-number {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    color: #1f2937;
+  }
+
+  .order-status {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-weight: 500;
+  }
+
+  .order-status.on-way {
+    background-color: #dbeafe;
+    color: #1e40af;
+  }
+
+  .order-status.delivered {
+    background-color: #dcfce7;
+    color: #166534;
+  }
+
+  .order-status.cancelled {
+    background-color: #fee2e2;
+    color: #991b1b;
+  }
+
+  .order-date {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0 0 1rem 0;
+  }
+
+  .order-image-placeholder {
+    width: 100%;
+    height: 150px;
+    background-color: #f3f4f6;
+    border-radius: 0.375rem;
+    margin-bottom: 1rem;
+  }
+
+  .order-total {
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .total-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0 0 0.25rem 0;
+  }
+
+  .total-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+  }
+
+  .payment-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    background-color: #fef3c7;
+    color: #92400e;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    margin-top: 0.5rem;
+    font-weight: 500;
+  }
+
+  .order-items {
+    margin-bottom: 1.5rem;
+  }
+
+  .items-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .items-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .item {
+    font-size: 0.875rem;
+    color: #4b5563;
+  }
+
+  .order-actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.375rem;
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background-color: #1f2937;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: #111827;
+  }
+
+  .btn-primary:disabled {
+    background-color: #d1d5db;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background-color: white;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+  }
+
+  .btn-secondary:hover {
+    background-color: #f9fafb;
+  }
+
+  .no-orders {
+    text-align: center;
+    color: #6b7280;
+    padding: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .orders-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .order-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const viewBtns = document.querySelectorAll('.view-btn');
+    const ordersGrid = document.querySelector('.orders-grid');
+
+    viewBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        viewBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        
+        const view = this.dataset.view;
+        if (view === 'list') {
+          ordersGrid.style.gridTemplateColumns = '1fr';
+        } else {
+          ordersGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(300px, 1fr))';
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Order Grid",
+  "settings": [],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "Order Grid"
+    }
+  ]
+}
+{% endschema %}

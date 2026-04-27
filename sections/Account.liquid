@@ -1,0 +1,519 @@
+<section class="dashboard-with-sidebar">
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <div class="sidebar-wrapper">
+      <div class="sidebar-container">
+        <!-- Brand Header -->
+        <div class="sidebar-header">
+          {% if section.settings.image_with_text_image != blank %}
+            <div class="sidebar-logo">
+              {{ section.settings.image_with_text_image | image_url: width: 118 | image_tag: loading: 'lazy' }}
+            </div>
+          {% else %}
+            <h2 class="brand-name">{{ section.settings.brand_name }}</h2>
+          {% endif %}
+
+          {% if section.settings.show_tagline %}
+            <p class="brand-tagline">{{ section.settings.brand_tagline }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Navigation Items -->
+        <nav class="sidebar-nav">
+          {% for block in section.blocks %}
+            {% if block.type == 'nav_item' %}
+              <a 
+                href="{{ block.settings.link }}" 
+                class="nav-item {% if block.settings.is_active %}active{% endif %}"
+                data-icon="{{ block.settings.icon }}">
+                <div class="nav-icon">
+                  {% if block.settings.image_with_text_image != blank %}
+                    {{ block.settings.image_with_text_image | image_url: width: 24 | image_tag: loading: 'lazy', style: 'width: 24px; height:24px;' }}
+                  {% endif %}
+                </div>
+                <span class="nav-label">{{ block.settings.label }}</span>
+              </a>
+            {% endif %}
+          {% endfor %}
+
+          {% if section.blocks.size == 0 %}
+            <p class="empty-sidebar">Add navigation items in the editor →</p>
+          {% endif %}
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="dashboard-main">
+
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <p class="dashboard-header-title">Account</p>
+        {% if shop.customer_accounts_enabled %}
+          <a 
+            href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" 
+            class="profile-icon-link" 
+            title="{% if customer %}My Account{% else %}Log In{% endif %}">
+            <span class="svg-wrapper" aria-hidden="true">
+              {{- 'icon-account.svg' | inline_asset_content -}}
+            </span>
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- Account Content -->
+      <div class="customer-account-container">
+
+    <div class="account-stuff">
+          <div class="account-header">
+          <p class="headings">{{ customer.default_address.name | default: "User Name" }}</p>
+          <a href="{{ routes.account_url }}" class="edit-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M3 17h4l10-10-4-4-10 10v4z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+        <div class="contact-info">
+          <div class="info-group">
+            <label>Email</label>
+            <p>{{ customer.default_address.email | default: "email" }}</p>
+          </div>
+          <div class="info-group">
+            <label>Phone number</label>
+            <p>{{ customer.default_address.phone | default: "phone number" }}</p>
+          </div>
+        </div>
+    </div>
+
+        <div class="addresses-section">
+          <div class="addresses-header">
+            <p class="headings">Address</p>
+            <a href="{{ routes.account_addresses_url }}" class="add-address-btn">Add address</a>
+          </div>
+
+          <div class="addresses-container">
+            {% if customer.default_address %}
+              <div class="address-card">
+                <div class="address-label">Default address</div>
+                <a href="{{ routes.account_addresses_url }}" class="edit-icon">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M3 17h4l10-10-4-4-10 10v4z" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                </a>
+                <div class="address-content">
+                  <p>{{ customer.default_address | format_address }}</p>
+                </div>
+              </div>
+            {% endif %}
+
+            {% if customer.addresses.size > 0 %}
+              <div class="address-card">
+                <div class="address-label">Current address</div>
+                <a href="{{ routes.account_addresses_url }}" class="edit-icon">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M3 17h4l10-10-4-4-10 10v4z" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                </a>
+                <div class="address-content">
+                  <p>{{ customer.default_address.address2 | format_address }}</p>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <p class="headings">Settings</p>
+          <div class="logout-container">
+            <div class="logout-text">
+              <p>Sign out everywhere</p>
+              <p style="color:#333333;">If you've lost a device or have security concerns, log out everywhere to ensure the security of your account.</p>
+            </div>
+            <div class="logout-note">
+              <p>You'll also be signed out on this device.</p>
+              <form method="post" action="{{ routes.account_logout_url }}">
+                <button type="submit" class="logout-btn">Sign out of everywhere</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- End customer-account-container -->
+    </div> <!-- End dashboard-main -->
+  </div> <!-- End dashboard-layout -->
+</section>
+
+
+<style>
+  
+.dashboard-layout {
+  display: flex;
+ align-items: stretch;
+  min-height:100vh;
+}
+.dashboard-header{
+  padding:10px;
+  background-color:#FFFFFF;
+  width:100%;
+  border: solid 1px #EEEEEE;
+  justify-content:space-between;
+  align-items:center;
+  display:flex;
+  margin-bottom:10px;
+  top:0;
+  position:sticky;
+
+}
+
+.dashboard-header-title{
+  font-size:20px;
+  font-weight:400;
+  line-height:30px;
+  letter-spacing:0%;
+  margin:0;
+}
+
+.dashboard-main {
+  flex: 1;
+}
+
+
+/* ===== Sidebar ===== */
+.sidebar-logo img {
+  width: 100%;
+  height: auto;
+  max-width: 118px;
+  margin:0 auto; 
+}
+.sidebar-wrapper {
+  width: 250px;
+  background-color:#FFFFFF;
+  border-right: 1px solid {{ section.settings.sidebar_border_color }};
+  padding: {{ section.settings.sidebar_padding }}px;
+  min-height:100vh;
+  position:sticky;
+  top:0;
+}
+
+.sidebar-container { display: flex; flex-direction: column; gap: 2rem; }
+
+.sidebar-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid {{ section.settings.sidebar_border_color }};
+}
+
+.brand-name {
+  font-size: {{ section.settings.brand_font_size }}px;
+  font-weight: 400;
+  color: {{ section.settings.sidebar_text_color }};
+  margin: 0;
+}
+
+.brand-tagline { font-size: 12px; color: #999; margin-top: 0.25rem; }
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+   background-color:#FFFFFF;
+   height:100%;
+}
+
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  display: flex; 
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-icon img {
+  /* Ensure the image inside doesn't exceed the container */
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap:8px;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: {{ section.settings.sidebar_text_color }};
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+  background-color: {{ section.settings.sidebar_hover_bg_color }};
+}
+
+.nav-item.active {
+  background-color: {{ section.settings.sidebar_active_bg_color }};
+  color: {{ section.settings.sidebar_active_text_color }};
+  font-weight: 400;
+}
+
+
+.account-stuff{
+  background:white;
+  padding:20px;
+  border-radius:8px;
+  border:solid 1px #EEEEEE;
+  margin-bottom:10px;
+}
+  .customer-account-container {
+    max-width:100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 20px;
+
+  }
+
+  .account-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #f0f0f0;
+    border-radius:8px;
+  }
+
+  .headings{
+    font-family:"Poppins";
+    line-height:32px;
+    weight:600;
+    font-size:24px;
+}
+
+ 
+
+  .edit-icon {
+    cursor: pointer;
+    color: #666;
+    transition: color 0.2s;
+  }
+
+  .edit-icon:hover {
+    color: #000;
+  }
+
+  .contact-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .info-group label {
+    display: block;
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .info-group p {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+  }
+
+  .addresses-section {
+    margin-bottom: 20px;
+    padding:20px;
+    border-radius:8px;
+    border:1px solid #EEEEEE;
+    background:white;
+    border-radius:8px;
+  }
+
+  .addresses-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .addresses-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .add-address-btn {
+    padding: 10px 20px;
+    border: 1px solid #333;
+    background: transparent;
+    color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+
+  .add-address-btn:hover {
+    background: #f5f5f5;
+  }
+
+  .addresses-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+  }
+
+  .address-card {
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+    position: relative;
+  }
+
+  .address-label {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+  }
+
+  .address-card .edit-icon {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .address-content {
+    padding-right: 30px;
+  }
+
+  .address-content .name {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .address-content p {
+    margin: 4px 0;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .settings-section {
+    margin-bottom: 30px;
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    border: 1px solid #EEEEEE;
+  }
+
+  .settings-section h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    background:white;
+  }
+
+  .logout-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: flex-start;
+  }
+
+  .logout-text h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+  }
+
+  .logout-text p {
+    font-size: 14px;
+    padding-bottom:5px;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .logout-note {
+    text-align: right;
+  }
+
+  .logout-note p {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 15px;
+  }
+
+  .logout-btn {
+    padding: 10px 20px;
+    border: 1px solid #333;
+    background: transparent;
+    color: #333;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+
+  .logout-btn:hover {
+    background: #f5f5f5;
+  }
+
+  @media (max-width: 768px) {
+    .contact-info,
+    .addresses-container,
+    .logout-container {
+      grid-template-columns: 1fr;
+    }
+
+    .logout-note {
+      text-align: left;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Customer Account",
+  "settings": [
+      {"type": "color_scheme","id": "color_scheme","default": "scheme_1","label": "Color scheme"},
+    {"type": "image_picker","id": "image_with_text_image","label": "Image"},
+    { "type": "text", "id": "brand_name", "label": "Brand Name", "default": "Elan pharmacy" },
+    { "type": "checkbox", "id": "show_tagline", "label": "Show Tagline", "default": true },
+    { "type": "text", "id": "brand_tagline", "label": "Brand Tagline", "default": "pharmacy" },
+    { "type": "color", "id": "sidebar_bg_color", "label": "Sidebar background color", "default": "#F9FAFB" },
+    { "type": "color", "id": "sidebar_text_color", "label": "Sidebar text color", "default": "#333333" },
+    { "type": "color", "id": "sidebar_border_color", "label": "Sidebar border color", "default": "#E5E5E5" },
+    { "type": "color", "id": "sidebar_hover_bg_color", "label": "Sidebar hover background", "default": "#EAEAEA" },
+    { "type": "color", "id": "sidebar_active_bg_color", "label": "Sidebar active background", "default": "#193231" },
+    { "type": "color", "id": "sidebar_active_text_color", "label": "Sidebar active text color", "default": "#DAFF9D" },
+    { "type": "range", "id": "sidebar_padding", "label": "Sidebar Padding", "min": 8, "max": 32, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "brand_font_size", "label": "Brand Font Size", "min": 16, "max": 32, "step": 1, "unit": "px", "default": 20 }
+  ],
+  "blocks": [
+    {
+      "type": "nav_item", "name": "Navigation Item", "settings": [
+        { "type": "text", "id": "label", "label": "Menu Label", "default": "Menu Item" },
+        { "type": "url", "id": "link", "label": "Link URL" },
+        { "type": "image_picker", "id": "image_with_text_image", "label": "Icon"},
+        { "type": "checkbox", "id": "is_active", "label": "Mark as Active", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+        "name": "Customer account",
+        "blocks": [
+            { "type": "nav_item", "settings": { "label": "Dashboard", "link": "/",  "is_active": true } },
+        { "type": "nav_item", "settings": { "label": "Orders", "link": "/orders", } },
+        { "type": "nav_item", "settings": { "label": "Health profile", "link": "/health-profile"} },
+        { "type": "nav_item", "settings": { "label": "Consultation", "link": "/consultation"} },
+        { "type": "nav_item", "settings": { "label": "Account", "link": "/account"} }
+        ]
+    }
+  ]
+}
+{% endschema %}

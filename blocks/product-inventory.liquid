@@ -1,0 +1,40 @@
+{% stylesheet %}
+  .product-inventory__status {
+    display: inline-block;
+    background-color: #193231;
+    font-family: "Quincy CF";
+    color: #DAFF9D;
+    padding: 10px 20px;
+    border-radius: 24px;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: center;
+    line-height: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  .product-inventory__icon {
+    display: none;
+  }
+{% endstylesheet %}
+
+{% if product.selected_or_first_available_variant.available %}
+  <div class="product-inventory__status">
+    Stock: Available
+  </div>
+{% elsif product.selected_or_first_available_variant.inventory_quantity > 0 and product.selected_or_first_available_variant.inventory_quantity <= 5 %}
+  <div class="product-inventory__status">
+    Stock: Low
+  </div>
+{% else %}
+  <div class="product-inventory__status">
+    Stock: Unavailable
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product Inventory Status",
+  "settings": []
+}
+{% endschema %}

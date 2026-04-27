@@ -1,0 +1,75 @@
+<div class="treatments-card">
+  <h3 class="card-title">{{ block.settings.section_title }}</h3>
+  <p class="card-description">{{ block.settings.section_description }}</p>
+  
+  <div class="treatment-actions">
+    <button class="btn btn-primary">View plan</button>
+    <button class="btn btn-outline">Request refill</button>
+  </div>
+</div>
+
+{% stylesheet %}
+  .treatments-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+  }
+
+  .card-description {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+
+  .treatment-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    background-color: #1a1a1a;
+    color: white;
+  }
+
+  .btn-outline {
+    background-color: white;
+    color: #1a1a1a;
+    border: 1px solid #1a1a1a;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Treatments Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Your treatments"
+    },
+    {
+      "type": "textarea",
+      "id": "section_description",
+      "label": "Section Description",
+      "default": "Access your current treatments, dosage reminders, and prescription history."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,149 @@
+{%- doc -%}
+  Intended for use in a block similar to the button block.
+
+  @param {string} link - link to render
+  @param {object} [block] - The block
+
+  @example
+  {% render 'button', link: '/collections/all' %}
+{%- enddoc -%}
+
+{% assign block_settings = block.settings %}
+
+{% comment %}
+  *** START MODIFICATION FOR DYNAMIC VARIANT ID AND PRODUCT BACKLINK ***
+{% endcomment %}
+
+{% assign base_link = link %}
+{% assign final_link = base_link %}
+{% assign form_handle = '/pages/hairloss-form' %}
+{% assign form_handle2 = '/pages/skin-care-form' %}
+{% comment %}
+  PRE-CALCULATE THE SHOPIFY LINK TO AVOID SYNTAX ERROR
+{% endcomment %}
+{% assign shopify_form_link = 'shopify:' | append: form_handle %}
+{% assign shopify_form_link2 = 'shopify:' | append: form_handle2 %}
+
+{% comment %}
+  Check if the button link points to the hairloss form.
+{% endcomment %}
+{% if base_link contains form_handle or base_link contains shopify_form_link %}
+
+  {% comment %}
+    If on a product page, get the currently selected variant ID and product URL.
+  {% endcomment %}
+  {% if product.selected_or_first_available_variant.id %}
+    {% assign variant_id = product.selected_or_first_available_variant.id %}
+
+    {% comment %}
+      NEW: 1. Get the current product page URL and URL-encode it for safe transport.
+    {% endcomment %}
+    {% assign product_url = request.host | append: product.url | url_encode %}
+
+    {% comment %}
+      Convert the internal 'shopify://' link to the public path.
+    {% endcomment %}
+    {% assign public_path = base_link | replace: 'shopify:', '' %}
+    {% assign separator = '?' %}
+
+    {% comment %}
+      If the public path already contains query parameters, use '&' as the separator.
+    {% endcomment %}
+    {% if public_path contains '?' %}
+      {% assign separator = '&' %}
+    {% endif %}
+
+    {% comment %}
+      Append the variant ID first.
+    {% endcomment %}
+    {% assign final_link = public_path | append: separator | append: 'variant=' | append: variant_id %}
+
+    {% comment %}
+      NEW: 2. Append the encoded product_url for the backlink script to read.
+    {% endcomment %}
+    {% assign final_link = final_link | append: '&product_url=' | append: product_url %}
+  {% endif %}
+
+{% comment %}
+  *** MODIFICATION START: Check if the button link points to the skin-care form. ***
+{% endcomment %}
+{% elsif base_link contains form_handle2 or base_link contains shopify_form_link2 %}
+
+  {% comment %}
+    If on a product page, get the currently selected variant ID and product URL.
+  {% endcomment %}
+  {% if product.selected_or_first_available_variant.id %}
+    {% assign variant_id = product.selected_or_first_available_variant.id %}
+
+    {% comment %}
+      NEW: 1. Get the current product page URL and URL-encode it for safe transport.
+    {% endcomment %}
+    {% assign product_url = request.host | append: product.url | url_encode %}
+
+    {% comment %}
+      Convert the internal 'shopify://' link to the public path and append the variant ID.
+    {% endcomment %}
+    {% assign public_path = base_link | replace: 'shopify:', '' %}
+    {% assign separator = '?' %}
+
+    {% comment %}
+      If the public path already contains query parameters, use '&' as the separator.
+    {% endcomment %}
+    {% if public_path contains '?' %}
+      {% assign separator = '&' %}
+    {% endif %}
+
+    {% comment %}
+      Append the variant ID first.
+    {% endcomment %}
+    {% assign final_link = public_path | append: separator | append: 'variant=' | append: variant_id %}
+
+    {% comment %}
+      NEW: 2. Append the encoded product_url for the backlink script to read.
+    {% endcomment %}
+    {% assign final_link = final_link | append: '&product_url=' | append: product_url %}
+  {% endif %}
+
+{% comment %}
+  *** MODIFICATION END ***
+{% endcomment %}
+
+{% endif %}
+
+{% comment %}
+  *** END MODIFICATION FOR DYNAMIC VARIANT ID AND PRODUCT BACKLINK ***
+{% endcomment %}
+
+<a
+  {% if final_link == blank %}
+    role="link"
+    aria-disabled="true"
+  {% else %}
+    href="{{ final_link }}"
+  {% endif %}
+  class="
+    size-style
+    {{ block_settings.style_class }}
+    {{ block_settings.style_class }}--{{ block.id }}
+  "
+  style="{% render 'size-style', settings: block_settings %}"
+  {%- if block_settings.open_in_new_tab -%}
+    target="_blank"
+    rel="noopener noreferrer"
+  {%- endif -%}
+  {{ block.shopify_attributes }}
+>
+  {{ block_settings.label }}
+</a>
+
+{% stylesheet %}
+  .link {
+    text-decoration: none;
+    text-decoration-color: currentcolor;
+
+    &:hover {
+      color: var(--color-primary-hover);
+      text-decoration-color: transparent;
+    }
+  }
+{% endstylesheet %}

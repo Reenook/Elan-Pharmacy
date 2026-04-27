@@ -1,0 +1,444 @@
+<style>
+/* ====== EXISTING DESKTOP STYLES (unchanged) ====== */
+.process-tabs__heading {
+  text-align: center;
+  font-size:56px;
+  font-weight: 400;
+  color: #333;
+  margin-bottom: 60px;
+  letter-spacing: -0.02em;
+}
+.process-tabs{
+width:100%;
+max-width:88.9%;
+margin:0 auto;
+}
+
+
+.process-tabs__nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 80px;
+  margin-bottom: 40px;
+}
+
+.process-tabs__step {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  padding-top: 20px;
+}
+
+.process-tabs__number {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #d4b5a0;
+  font-family:"Quincy CF";
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+}
+
+/* brown line ONLY on active tab */
+.process-tabs__step.active {
+  border-top: 3px solid #D0B9A6;
+}
+.process-tabs__step.active .process-tabs__number {
+  background: #8b6f47;
+  transform: scale(1.1);
+}
+
+.process-tabs__step:hover .process-tabs__number {
+  background: #8b6f47;
+  transform: scale(1.05);
+}
+
+.process-tabs__label {
+  font-size:28px;
+  font-weight: 500;
+  color: #333;
+  font-family:"Quincy CF";
+  text-align: left;
+  line-height: 1.3;
+}
+a.process-tabs__step {
+  width: 100%;
+}
+.process-tabs__step.active .process-tabs__label {
+  color: #0c0b0b;
+}
+
+.process-tabs__content {
+  position: relative;
+  min-height: 400px;
+}
+
+.process-tabs__panel {
+  display: none;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.process-tabs__panel.active {
+  display: block;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.process-tabs__image {
+  width: 100%;
+  height:auto;
+  object-fit:contain;
+  display: block;
+}
+
+.process-tabs__overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  color: white;
+  padding: 40px 30px 30px;
+}
+
+.process-tabs__description {
+  font-size:18px;
+  line-height: 1.5;
+  margin: 0;
+  max-width:50%;
+}
+
+/* ===== MOBILE VERSION ===== */
+.process-tabs__mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* Hide desktop layout on mobile */
+
+  .process-tabs__heading{
+    font-size:34px;
+    line-height:44px;
+  }
+  .process-tabs__nav,
+  .process-tabs__content {
+    display: none !important;
+  }
+
+  .process-tabs__mobile {
+    display: block;
+  }
+
+  .process-tabs__mobile-step {
+    position: relative;
+    margin-bottom: 20px;
+  
+    overflow: hidden;
+
+  }
+
+  .process-tabs__mobile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0px;
+  }
+
+  .process-tabs__mobile-number {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #8b6f47;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .process-tabs__mobile-label {
+    font-family: Quincy CF;
+font-weight: 400;
+font-style: Regular;
+font-size: 20px;
+leading-trim: NONE;
+line-height: 30px;
+letter-spacing: 0%;
+color:rgba(51, 51, 51, 1);
+  }
+
+  .process-tabs__mobile-image {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    border-radius:20px;
+  }
+
+  .process-tabs__mobile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .process-tabs__mobile-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: #fff;
+  }
+
+  .process-tabs__mobile-description {
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0;
+  }
+}
+</style>
+
+<div class="process-tabs">
+  <div class="process-tabs-container" id="process-tabs-{{ section.id }}"
+  style="padding:{{ section.settings.padding_top }}px {{ section.settings.padding_right }}px {{ section.settings.padding_bottom }}px {{ section.settings.padding_left }}px;"
+>
+  {% if section.settings.heading != blank %}
+    <h2 class="process-tabs__heading"
+      style="text-align:{{ section.settings.heading_alignment }};"
+    >{{ section.settings.heading }}</h2>
+  {% endif %}
+
+  <!-- ===== Desktop Layout (unchanged) ===== -->
+  <div class="process-tabs__nav">
+    {% for block in section.blocks %}
+      <a href="#" 
+         class="process-tabs__step{% if forloop.first %} active{% endif %}" 
+         data-tab="{{ forloop.index }}"
+         {{ block.shopify_attributes }}>
+        <div class="process-tabs__number">{{ forloop.index }}</div>
+        <div class="process-tabs__label">{{ block.settings.title }}</div>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="process-tabs__content">
+    {% for block in section.blocks %}
+      <div class="process-tabs__panel{% if forloop.first %} active{% endif %}" 
+           data-panel="{{ forloop.index }}"
+           {{ block.shopify_attributes }}>
+        {% if block.settings.image != blank %}
+          <img src="{{ block.settings.image | image_url: width: 1200, height: 400, crop: 'center' }}" 
+               alt="{{ block.settings.image.alt | default: block.settings.title }}"
+               class="process-tabs__image"
+               width="1200"
+               height="400"
+               loading="lazy">
+        {% endif %}
+        {% if block.settings.description != blank %}
+          <div class="process-tabs__overlay">
+            <p class="process-tabs__description">{{ block.settings.description }}</p>
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- ===== Mobile Layout ===== -->
+  <div class="process-tabs__mobile">
+    {% for block in section.blocks %}
+      <div class="process-tabs__mobile-step">
+        <div class="process-tabs__mobile-header">
+          <div class="process-tabs__mobile-number">{{ forloop.index }}</div>
+          <div class="process-tabs__mobile-label">{{ block.settings.title }}</div>
+        </div>
+        <div class="process-tabs__mobile-image">
+          {% if block.settings.image != blank %}
+            <img src="{{ block.settings.image | image_url: width: 1200, height: 400, crop: 'center' }}" 
+                 alt="{{ block.settings.image.alt | default: block.settings.title }}"
+                 loading="lazy">
+          {% endif %}
+          {% if block.settings.description != blank %}
+            <div class="process-tabs__mobile-overlay">
+              <p class="process-tabs__mobile-description">{{ block.settings.description }}</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  const tabsContainer = document.getElementById('process-tabs-{{ section.id }}');
+  if (!tabsContainer) return;
+
+  const steps = tabsContainer.querySelectorAll('.process-tabs__step');
+  const panels = tabsContainer.querySelectorAll('.process-tabs__panel');
+
+  let currentIndex = 0;
+  let autoPlayInterval = null;
+  let userPaused = false;
+  const intervalTime = 6000;  // autoplay every 6 seconds
+  const resumeDelay = 10000;  // wait 10 seconds after user click to resume
+
+  // Function to change tab
+  function activateTab(index) {
+    steps.forEach(s => s.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+
+    const step = steps[index];
+    const panel = panels[index];
+
+    if (step) step.classList.add('active');
+    if (panel) panel.classList.add('active');
+
+    currentIndex = index;
+  }
+
+  // Autoplay function
+  function startAutoplay() {
+    if (autoPlayInterval) clearInterval(autoPlayInterval);
+    autoPlayInterval = setInterval(() => {
+      currentIndex = (currentIndex + 1) % steps.length;
+      activateTab(currentIndex);
+    }, intervalTime);
+  }
+
+  // Pause autoplay on user click
+  function pauseAutoplay() {
+    if (autoPlayInterval) clearInterval(autoPlayInterval);
+    userPaused = true;
+
+    setTimeout(() => {
+      userPaused = false;
+      startAutoplay();
+    }, resumeDelay);
+  }
+
+  // Click listener for manual control
+  steps.forEach((step, index) => {
+    step.addEventListener('click', function(e) {
+      e.preventDefault();
+      activateTab(index);
+      pauseAutoplay();
+    });
+  });
+
+  // Start autoplay on load
+  activateTab(0);
+  startAutoplay();
+
+});
+</script>
+
+
+{% schema %}
+{
+  "name": "Process Tabs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "How Elan works"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading Alignment",
+      "default": "center",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Left padding",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Right padding",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Process Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Step Title", "default": "Step Title" },
+        { "type": "image_picker", "id": "image", "label": "Step Image" },
+        { "type": "textarea", "id": "description", "label": "Step Description", "default": "Complete a short, secure consultation about your health, concerns, & goals." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Process Tabs",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Start your consultation", "description": "Complete a short, secure consultation about your health and goals." } },
+        { "type": "step", "settings": { "title": "Expert review", "description": "Our professionals review your consultation and medical history." } },
+        { "type": "step", "settings": { "title": "Discreet delivery", "description": "Your treatment is delivered discreetly with fast, tracked shipping." } },
+        { "type": "step", "settings": { "title": "Ongoing support", "description": "Get support from our healthcare team whenever you need it." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

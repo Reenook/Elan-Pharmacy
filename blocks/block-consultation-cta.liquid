@@ -1,0 +1,76 @@
+<div class="cta-container">
+  <h3 class="cta-title">{{ block.settings.section_title }}</h3>
+  
+  <div class="cta-buttons">
+    <button class="btn btn-primary">{{ block.settings.primary_button_text }}</button>
+    <button class="btn btn-outline">{{ block.settings.secondary_button_text }}</button>
+  </div>
+</div>
+
+{% stylesheet %}
+  .cta-container {
+    background: #e8f4f0;
+    padding: 32px;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .cta-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 24px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    background-color: #1a1a1a;
+    color: white;
+  }
+
+  .btn-outline {
+    background-color: white;
+    color: #1a1a1a;
+    border: 1px solid #1a1a1a;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Consultation CTA",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Need a top-up or a new consultation?"
+    },
+    {
+      "type": "text",
+      "id": "primary_button_text",
+      "label": "Primary Button Text",
+      "default": "Book a consultation"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_text",
+      "label": "Secondary Button Text",
+      "default": "Shop treatments"
+    }
+  ]
+}
+{% endschema %}

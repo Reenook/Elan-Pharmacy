@@ -1,0 +1,1193 @@
+.delivery-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #193231;  /* light gray */
+  border-radius: 50px;
+  overflow: hidden;
+  margin: 8px 0 4px;
+}
+
+.delivery-progress-fill {
+  height: 100%;
+  background: #DAFF9D; /* Indigo / Your theme color */
+  border-radius: 50px;
+  transition: width 0.4s ease;
+  border: 2px solid #193231 ;
+}
+
+.delivery-progress-label {
+  font-size: 14px;
+  color: #333333;
+  margin-bottom: 12px;
+}
+
+
+ .sidebar-logo img {
+  width: 118px;
+  height: auto;
+  max-width: 100%;
+  margin:0 auto; 
+}
+
+.hidden {
+  display: none;
+}
+/* ===== Layout ===== */
+.treatment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.treatment-item {
+  background-color:#F5F5F5;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.treatment-link {
+  color: #193231;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.treatment-link:hover {
+  text-decoration: underline;
+}
+
+
+.dashboard-header{
+  padding:10px;
+  background-color:#FFFFFF;
+  width:100%;
+  border: solid 1px #EEEEEE;
+  justify-content:space-between;
+  align-items:center;
+  display:flex;
+  margin-bottom:10px;
+  top:0;
+  position:sticky;
+
+}
+.dashboard-header-title{
+  font-size:20px;
+  font-weight:400;
+  line-height:30px;
+  letter-spacing:0%;
+  margin:0;
+}
+.orders-grid{
+  display:grid;
+  grid-column:auto;
+}
+.card-count{
+  font-size:26px;
+  line-height:24px;
+  font-weight:600;
+  font-family:"Poppins";
+}
+.box-title{
+  font-size:14px;
+}
+.box-1{
+  background-color:#D5E6F6;
+  padding:20px;
+  border-radius:8px;
+}
+.box-2{
+  padding:20px;
+  background-color:#BFE5E4;
+  border-radius:8px;
+}
+.box-3{
+  display: flex;
+  gap:5px;
+  flex-direction: column;
+  background-color:#F0E8FF;
+  padding:20px;
+  border-radius:8px;
+  
+}
+.rando-box-3{
+  padding-bottom:10px;
+}
+
+.rando-img{
+width:30px;
+height:30px;
+}
+
+.rando-img2{
+width:16px;
+height:16px;
+}
+
+.something{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rando-img:hover {
+    opacity: 0.7; /* Slight fade on hover */
+  }
+.left-column{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  margin:0 auto;
+  justify-content:space-between;
+}
+.welcome-section{
+  padding-bottom:20px;
+}
+.sidebar-logo img {
+  width: 118px;
+  height: auto;
+  max-width: 100%;
+  margin:0 auto; 
+}
+.spacer{
+  display:flex;
+  flex-direction:row;
+  margin:0 auto;
+  justify-content:space-between;
+}
+.dashboard-layout {
+  display: flex;
+  align-items: flex-start;
+  min-height:100vh;
+}
+
+/* ===== Sidebar ===== */
+.sidebar-wrapper {
+  width: 250px;
+  background-color:#FFFFFF;
+  border-right: 1px solid #EEEEEE1A;
+  padding:20px;
+  min-height:100vh;
+  position:sticky;
+  top:0;
+}
+
+.sidebar-container { display: flex; flex-direction: column; gap: 2rem; }
+
+.sidebar-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #EEEEEE1A;
+}
+
+.brand-name {
+  font-size:12px;
+  font-weight: 400;
+  color:#EEEEEE1A;
+  margin: 0;
+}
+
+.brand-tagline { font-size: 12px; color: #999; margin-top: 0.25rem; }
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+   background-color:#FFFFFF;
+   height:100%;
+   gap:16px;
+}
+
+
+.nav-item.active .nav-icon img {
+ filter: brightness(0) saturate(100%) invert(92%) sepia(29%) saturate(339%) hue-rotate(28deg) brightness(103%) contrast(102%);
+}
+
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  display: flex; 
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-icon img {
+  /* Ensure the image inside doesn't exceed the container */
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap:8px;
+  padding:15px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  color:#333333;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 -1px 0 #EEEEEE;
+}
+
+.nav-item:hover {
+  background-color:#F3F4F6;
+}
+
+.nav-item.active {
+  background-color:#193231;
+  color:#DAFF9D;
+  font-weight: 400;
+  border-bottom:#193231;
+}
+
+/* ===== Dashboard ===== */
+.dashboard-main {
+  flex: 1;
+}
+
+.customer-dashboard, .dashboard-main {
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.dashboard-container { max-width:100%; width: 100%; margin: 0 auto; padding:0 32px; }
+.welcome-title { font-size: 36px; font-weight: 500; margin-bottom: 8px; font-family: "Poppins"; line-height:32px; }
+.welcome-subtitle { font-size: 20px; line-height: 32px; }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.dashboard-block {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  margin-bottom: 32px;
+  box-shadow: 0 6px 18px rgba(15, 23, 34, 0.04);
+  border: 1px solid rgba(15, 23, 34, 0.04);
+}
+
+.block-title { font-size: 24px; font-weight: 400; margin-bottom: 8px; }
+.block-description { font-size: 16px; margin-bottom: 12px; }
+
+.button {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: transparent;
+  cursor: pointer;
+}
+
+.button--primary { background-color: #193231; color: #DAFF9D; }
+.button--secondary { background-color: #f3f4f6; color: #111827;}
+
+.cta-block {
+  text-align: center;
+  padding: 32px 0;
+  background:linear-gradient(#EFF6FF,#F0FDF4);
+  border-radius: 10px;
+  margin-bottom:20px;
+}
+
+.cta-title { font-size: 32px; font-family: "Quincy CF";  padding-bottom:30px; font-weight:400; line-height:42px; font-family:"Quincy CF";}
+.cta-buttons { display: flex; justify-content: center; gap: 20px; }
+
+
+/* ===== Account ===== */
+.account-stuff{
+  background:white;
+  padding:20px;
+  border-radius:8px;
+  border:solid 1px #EEEEEE;
+  margin-bottom:10px;
+}
+  .customer-account-container {
+    max-width:100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 20px;
+
+  }
+
+  .account-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #f0f0f0;
+    
+  }
+
+  .headings{
+    font-family:"Poppins";
+    line-height:32px;
+   font-weight:600;
+    font-size:24px;
+   
+}
+
+.settings-heading{
+  padding-bottom:30px;
+  border-bottom: 1px solid #EEEEEE;
+}
+ 
+
+  .edit-icon {
+    cursor: pointer;
+    color: #666;
+    transition: color 0.2s;
+  }
+
+  .edit-icon:hover {
+    color: #000;
+  }
+
+  .contact-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .info-group label {
+    display: block;
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .info-group p {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+  }
+
+  .addresses-section {
+    margin-bottom: 20px;
+    padding:20px;
+    border-radius:8px;
+    border:1px solid #EEEEEE;
+    background:white;
+    border-radius:8px;
+  }
+
+  .addresses-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #EEEEEE;
+  }
+
+  .addresses-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .add-address-btn {
+    padding: 10px 20px;
+    border: 1px solid #333;
+    background: transparent;
+    color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+
+  .add-address-btn:hover {
+    background: #f5f5f5;
+  }
+
+  .addresses-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+  }
+
+  .address-card {
+    position: relative;
+  }
+
+  .address-label {
+    font-size: 14px;
+    line-height:20px;
+    color: #999;
+    margin-bottom: 15px;
+  }
+
+  .address-card .edit-icon {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .address-content {
+    display: flex;
+  }
+
+  .address-content .name {
+    font-weight:400;
+    margin-bottom: 8px;
+  }
+
+  .address-content p {
+    font-size: 16px;
+    font-weight:400;
+    line-height:24px;
+    letter-spacing:0;
+  }
+
+  .settings-section {
+    margin-bottom: 30px;
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    border: 1px solid #EEEEEE;
+  }
+
+  .settings-section h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    background:white;
+  }
+
+  .logout-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: flex-start;
+  }
+
+  .logout-text h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+  }
+
+  .logout-text p {
+    font-size: 14px;
+    padding-bottom:5px;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .logout-note {
+    text-align: right;
+  }
+
+  .logout-note p {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 15px;
+  }
+
+  .logout-btn {
+    padding: 10px 20px;
+    border: 1px solid #333;
+    background: transparent;
+    color: #333;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+
+  .logout-btn:hover {
+    background: #f5f5f5;
+  }
+
+  /* ===== Orders ===== */
+/* Explicitly hide the header row when List View is NOT active. 
+   This uses the :not selector to ensure it's hidden in Grid View. */
+.orders-tabs-grid .header-row:not(.list-mode) {
+    display: none !important;
+}
+
+/* Ensure the header row itself is hidden by default if the container is not in list mode, 
+   to handle potential conflicts from the grid-view styles. */
+.orders-tabs-grid:not(.list-mode) .header-row {
+    display: none !important;
+}
+/* --- Order List View Styles --- */
+
+/* Style for the container in List View */
+.orders-tabs-grid.list-mode {
+    /* The JS sets display: flex and flex-direction: column for the container */
+    /* You may want to add max-width or other general list container styles here */
+    gap: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Style for the List View Header Row */
+.orders-tabs-grid .header-row.list-mode {
+    display: grid;
+    /* New column widths: Items | Order no | Status | Date | Amount | Payment | Action */
+    grid-template-columns: 1.5fr 1.2fr 1.2fr 1.2fr 1.2fr 1.2fr 2fr;
+    gap: 16px;
+    padding:17px 10px;
+    background-color: white;
+    border-radius: 8px;
+    border-bottom: 1px solid var(--color-border-subtle, #e0e0e0);
+    font-weight:400;
+    color:#98A2B3;
+    font-size:12px; 
+    text-align: center;
+}
+
+/* Hide the image wrapper in List View Header */
+.header-row.list-mode .order-image-top {
+    display: none;
+}
+
+
+/* Style for individual order cards in List View */
+.orders-tabs-grid.list-mode .order-card {
+    display: grid;
+    /* Use the same column definition as the header */
+    /* New column widths: Items | Order no | Status | Date | Amount | Payment | Action */
+    grid-template-columns: 1.5fr 1.2fr 1.2fr 1.2fr 1.2fr 1.2fr 2fr;
+    border-bottom: 1px solid var(--color-border-subtle, #e0e0e0);
+    align-items: center; /* Vertically align items in the row */
+}
+
+
+
+/* Hide elements not needed for list view row structure */
+.orders-tabs-grid.list-mode .order-card .order-image-top,
+.orders-tabs-grid.list-mode .order-card .order-total .total-label,
+.orders-tabs-grid.list-mode .order-card .items-label {
+    display: none !important;
+}
+
+
+/* 1. Items Column */
+
+.orders-tabs-grid.list-mode .order-card .order-items{
+   display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  grid-column: 1 / 2;
+  grid-row: 1;
+   
+}
+
+/* 2. Order Number Column */
+.orders-tabs-grid.list-mode .order-card .order-header-info{
+  display:contents;
+   
+}
+/* 2. Map the Order Number (h3) to Column 2 (Order No) */
+.orders-tabs-grid.list-mode .order-card .order-header-info .order-number {
+    grid-column: 2 / 3; /* Order No column */
+    display: flex; /* Use flex to align vertically */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 16px; /* Adjust font size for list view */
+    margin: 0;
+}
+
+/* 3. Status Column */
+.orders-tabs-grid.list-mode .order-card .order-status {
+    grid-column: 3 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-align: center;
+   
+}
+
+/* 4. Date Column */
+.orders-tabs-grid.list-mode .order-card .order-date {
+display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 10px;
+  grid-column: 4 / 5;
+  margin: 0px;
+}
+
+
+/* 4. Do the same for the .order-total wrapper if it contains both Amount and Payment Due */
+.orders-tabs-grid.list-mode .order-card .order-total {
+    display: contents!important; 
+}
+
+
+/* 2. Make the inner wrapper "disappear" as well (order-label-spacing) */
+.orders-tabs-grid.list-mode .order-card .order-total .order-label-spacing {
+    display: contents !important; 
+}
+/* 5. Total/Amount Column */
+.orders-tabs-grid.list-mode .order-card .order-total .total-price {
+ grid-column: 5 / 6; /* Amount column */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-row: 1;
+}
+
+/* 6. Payment Due Date/Payment Status Column */
+.orders-tabs-grid.list-mode .order-card .order-total .payment-badge{
+ grid-column: 6 / 7; 
+ display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0px 0px 0px 25px;
+}
+
+/* 7. Actions Column */
+.orders-tabs-grid.list-mode .order-card .order-actions {
+    grid-column: 7 / 8;
+    display: flex;
+    align-items: center;
+    flex-direction: row; /* Ensure buttons are side-by-side */
+    gap: 4px;
+    justify-content:center; /* Align actions to the right of the column */
+    padding-left: 40px;
+}
+
+@media (max-width: 768px) {
+    .orders-tabs-grid.list-mode,
+    .orders-tabs-grid.list-mode .header-row,
+    .orders-tabs-grid.list-mode .order-card {
+        grid-template-columns: 1fr;
+    }
+}
+  
+  .order-image-top {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 1rem;
+}
+
+.ordered-product-image {
+  width: 100%;
+  object-fit:cover;
+  display: block;
+  border-radius:10px;
+}
+
+ .order-section {
+  width: 100%;
+  margin: 0 auto;
+  max-width: 88.9%;
+  padding:20px 10px;
+   
+  }
+
+  .order-header {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+  }
+
+  .view-toggle {
+    width: 100%;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .view-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid #d1d5db;
+    background: white;
+    cursor: pointer;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+  }
+
+  .view-btn.active {
+    background-color: #193231;
+    color: #DAFF9D;
+    border-color: #193231;
+  }
+
+  .status-filter {
+    padding: 0.5rem 1rem;
+    border: 1px solid #d1d5db;
+    background: white;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .orders-tabs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .order-card {
+    background:#FFFFFF;
+    border-radius:14px;
+    width: 100%;
+    padding:16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .order-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .order-number {
+    font-size: 20px;
+    font-family: "Poppins";
+    font-weight:500;
+    margin: 0;
+    color:#333333;
+  }
+
+  .order-status {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius:8px;
+    font-weight: 500;
+  }
+
+  .order-status.on-way {
+    background-color:#EFF6FF;
+    color:#1E84E1;
+    border: 1px solid #1E84E1;
+  }
+
+  .order-status.delivered {
+    background-color:#F7FFFA;
+    color:#1CC85C;
+    border:1px solid #1CC85C;
+  }
+
+  .order-status.cancelled {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #991b1b;
+  }
+
+  .order-date {
+    font-size:14px;
+    font-family: "Poppins";
+    color:#333333;
+    margin: 0 0 1rem 0;
+  }
+
+  .order-image-placeholder {
+    width: 100%;
+    height:200px;
+    background-color: #f3f4f6;
+    border-radius: 0.375rem;
+    margin-bottom: 1rem;
+  }
+
+  .order-total {
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .total-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0 0 0.25rem 0;
+  }
+
+  .total-price {
+    font-size:18px;
+    line-height:22px;
+    font-weight:500;
+    color:#333333;
+    margin: 0;
+  }
+
+  .payment-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    background-color:#FFFBF2;
+    color:#FFBB00;
+    padding:6px 8px;
+    border-radius:8px;
+    border:1px solid #FFBB00;
+    margin-top: 0.5rem;
+    font-weight: 500;
+  }
+
+  .order-label-spacing{
+    display: flex;
+    margin: 0;
+    justify-content: space-between;
+  }
+
+  .order-items {
+    margin-bottom: 1.5rem;
+  }
+
+  .items-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .items-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap:16px;
+  }
+
+  .item {
+    font-size:12px;
+    color:#333333;
+    padding: 4px 10px;
+    background-color: #F5F5F5;
+    border-radius: 6px;
+  }
+
+  .order-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content:center;
+    gap:8px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 8px 16px;
+    border-radius:8px;
+    border: none;
+    font-size:14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background-color:#193231;
+    color:#DAFF9D;
+  }
+
+  .btn-primary:hover {
+    background-color:white;
+    color: #333333;
+    border: 1px solid #333333;
+  }
+
+  .btn-primary:disabled {
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background-color: #FFFFFF;
+    color: #1f2937;
+    border: 1px solid #D1D5DC;
+  }
+
+  .btn-secondary:hover {
+    background-color: #f9fafb;
+  }
+
+  .no-orders {
+    text-align: center;
+    color: #6b7280;
+    padding: 2rem;
+  }
+/* ===== Health profile ===== */
+
+.health-profile-container{
+  flex:1;
+}
+
+.health-grid{
+  display: grid;
+  grid-column: auto;
+  padding:20px;
+}
+.health-header{
+  display:flex;
+  width: 100%;
+  flex-direction:row;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #EEEEEE;
+  padding-bottom: 10px;
+}
+.health-headings{
+  font-size: 20px;
+  font-style:SemiBold;
+  font-weight: 600;
+  line-height: 32px;
+
+}
+.health-card1{
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  border:1px solid #EEEEEE;
+  margin-bottom: 10px;
+}
+
+.health-card2{
+background: white;
+border-radius: 8px;
+padding: 20px;
+border:1px solid #EEEEEE;
+margin-bottom: 10px;
+}
+
+.health-card3{
+  background: white;
+  border-radius: 8px;
+  border:1px solid #EEEEEE;
+  padding: 20px;
+  margin-bottom:10px;
+}
+
+.health-labels{
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  align-items:start;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ===== Consultation===== */
+.consultation-block{
+  flex:1;
+}
+
+.consultation-box{
+  padding:20px;
+  background-color: white;
+  border:1px solid #EEEEEE;
+  border-radius:8px;
+
+}
+.consultation-title{
+  border-bottom:1px solid #EEEEEE;
+  margin-bottom: 25px;
+  font-weight:600;
+  font-size:24px;
+  font-style:SemiBold;
+  font-family:"Poppins";
+}
+
+/* ===== Logout ===== */
+.logout-thing{
+  width:100%;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+ 
+}
+
+
+
+/* ===== Responsive ===== */
+/* ============================
+   MOBILE RESPONSIVE FIXES
+   ============================ */
+@media (max-width: 768px) {
+
+  /* ----- Layout ----- */
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .sidebar-wrapper {
+    width: 100%;
+    min-height: auto;
+    padding: 16px;
+    position: relative;
+  }
+
+  .sidebar-nav .nav-item {
+    padding: 12px 10px;
+    
+  }
+
+  .dashboard-main {
+    padding: 0;
+  }
+
+  /* Header */
+  .dashboard-header {
+    padding: 12px 16px;
+    flex-direction: row;
+  }
+
+  .dashboard-header-title {
+    font-size: 18px;
+  }
+
+  /* Dashboard container */
+  .dashboard-container {
+    padding: 0 16px;
+  }
+
+  /* Dashboard grid → collapse */
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+
+  /* Left & right columns collapse */
+  .dashboard-column {
+    width: 100%;
+  }
+
+  /* Boxes */
+  .box-1, .box-2, .box-3 {
+    padding: 16px;
+  }
+
+  .card-count {
+    font-size: 22px;
+  }
+
+  /* Treatment list items */
+  .treatment-item {
+    padding: 12px;
+  }
+
+  /* CTA */
+  .cta-title {
+    font-size: 26px;
+  }
+  .cta-buttons {
+    flex-direction: column;
+  }
+
+  /* ----- Account page ----- */
+
+  .contact-info,
+  .addresses-container,
+  .logout-container {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .info-group p {
+    font-size: 14px;
+  }
+
+  /* ----- Orders page ----- */
+
+  .order-header {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  
+  }
+
+  .view-toggle {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .orders-tabs-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+  }
+
+  .order-card {
+    padding: 14px;
+  }
+
+  .ordered-product-image {
+    height: 180px;
+    object-fit: cover;
+  }
+
+  /* Buttons layout */
+  .order-actions {
+    flex-direction: column;
+  }
+
+ 
+
+  /* ----- Sidebar improvements ----- */
+  .sidebar-container {
+    gap: 1rem;
+  }
+
+  .nav-label {
+    font-size: 14px;
+  }
+
+    .addresses-header{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+}
+
+/* =============================
+   SMALLER MOBILE (≤ 480px)
+   ============================= */
+@media (max-width: 480px) {
+
+  .welcome-title {
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .welcome-subtitle {
+    font-size: 16px;
+  }
+
+  .dashboard-header-title {
+    font-size: 16px;
+  }
+
+  .ordered-product-image {
+    height: 150px;
+  }
+
+  .cta-title {
+    font-size: 22px;
+  }
+
+  .logout-btn, 
+  .add-address-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+}
+
+@media (max-width: 1024px) {
+  .dashboard-layout { flex-direction: column;}
+  .sidebar-wrapper {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #EEEEEE1A;
+  }
+  .dashboard-grid { grid-template-columns: 1fr; }
+}

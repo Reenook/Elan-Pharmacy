@@ -1,0 +1,963 @@
+{% if customer or request.design_mode %}
+<section style="padding:{{ section.settings.padding_top }}px {{ section.settings.padding_right }}px {{ section.settings.padding_bottom }}px {{ section.settings.padding_left }}px">
+    <div class="consultation-form-wrapper color-{{ section.settings.color_scheme }}">
+<div class="image-side">
+    {{ section.settings.image_with_text_image | image_url: width: 2400, height: 2400| image_tag }}
+  <div class="consultation-form-inner">
+<form action="{{ routes.cart_add_url }}" method="post" id="consultation_form">
+<input type="hidden" id="variant_id" value="">
+    <input type="hidden" id="quantity" value="1">
+  <div class="form-grid">
+    <!-- STEP 1: Basics -->
+    <div class="form-field">
+      <label class="field-note">
+        Are you a male or female? If you are transgender or non-binary, please enter the sex you were assigned at birth.
+      </label>
+      <p class="inline">For female users, a consultation may be required to address specific hair loss concerns. Please book a consultation for more details</p>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="question_1" value="Male" data-question="Are you a male or female? If you are transgender or non-binary, please enter the sex you were assigned at birth." required>
+          <span>Male</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="question_1" value="Female" data-question="Are you a male or female? If you are transgender or non-binary, please enter the sex you were assigned at birth." required>
+          <span>Female</span>
+        </label>
+      </div>
+    </div>
+      <div id="warning_question_1" class="warning-box" style="display:none;">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-text">
+     You may need a consultation due to potential health conditions related to hair loss. Please book a consultation for more details.
+     <a href="https://elan-pharmacy.myshopify.com/pages/booking" class="link"> book your consultation now </a>
+  </div>
+</div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Are you taking finasteride or dutasteride for any other medical conditions?
+      </label>
+      <p class="inline">If you are using finasteride or dutasteride, it's important to consult a healthcare professional for personalized advice</p>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="question_2" value="Yes" data-question="Are you taking finasteride or dutasteride for any other medical conditions?" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="question_2" value="No" data-question="Are you taking finasteride or dutasteride for any other medical conditions?" required>
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+      <div id="warning_question_2" class="warning-box" style="display:none;">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-text">
+      As you are already using finasteride or dutasteride, we recommend a consultation to assess suitability for this product.
+      <a href="https://elan-pharmacy.myshopify.com/pages/booking" class="link"> book your consultation now</a>
+  </div>
+</div>
+
+    <div class="form-field form-wide">
+      <label class="field-note">
+        Please select the hair loss pattern that most resembles your hair:
+      </label>
+      <p class="inline">For extensive loss or baldness, we recommend a professional consultation for the best course of action</p>
+      <div class="visual-grid">
+        <label class="visual-option">
+          <input type="radio" name="question_3" value="Temples & Crown" required data-question="Please select the hair loss pattern that most resembles your hair:" required>
+          <div class="visual-card">
+            <img src="https://cdn.shopify.com/s/files/1/0921/4761/4023/files/Group_8.png?v=1763988828" alt="Temples & Crown">
+            <span class="visual-label">Temples & Crown</span>
+          </div>
+        </label>
+        <label class="visual-option">
+          <input type="radio" name="question_3" value="Temples" data-question="Please select the hair loss pattern that most resembles your hair:" required>
+          <div class="visual-card">
+            <img src="https://cdn.shopify.com/s/files/1/0921/4761/4023/files/Group_10.png?v=1763988844" alt="Temples">
+            <span class="visual-label">Temples</span>
+          </div>
+        </label>
+        <label class="visual-option">
+          <input type="radio" name="question_3" value="Moderate Loss" data-question="Please select the hair loss pattern that most resembles your hair:" required>
+          <div class="visual-card">
+            <img src="https://cdn.shopify.com/s/files/1/0921/4761/4023/files/Group_11.png?v=1763988858" alt="Moderate Loss">
+            <span class="visual-label">Moderate Loss</span>
+          </div>
+        </label>
+        <label class="visual-option">
+          <input type="radio" name="question_3" value="Extensive Loss" data-question="Please select the hair loss pattern that most resembles your hair:" required>
+          <div class="visual-card">
+            <img src="https://cdn.shopify.com/s/files/1/0921/4761/4023/files/Group_12.png?v=1763988880" alt="Extensive Loss">
+            <span class="visual-label">Extensive Loss</span>
+          </div>
+        </label>
+        <label class="visual-option">
+          <input type="radio" name="question_3" value="Patchy" data-question="Please select the hair loss pattern that most resembles your hair:" required>
+          <div class="visual-card">
+            <img src="https://cdn.shopify.com/s/files/1/0921/4761/4023/files/Group_13.png?v=1763988965" alt="Patchy">
+            <span class="visual-label">Patchy</span>
+          </div>
+        </label>
+        <label class="visual-option">
+          <input type="radio" name="question_3" value="Bald" data-question="Please select the hair loss pattern that most resembles your hair:" required>
+          <div class="visual-card">
+            <img src="https://cdn.shopify.com/s/files/1/0921/4761/4023/files/Group_14.png?v=1763989449" alt="Bald">
+            <span class="visual-label">Bald</span>
+          </div>
+        </label>
+      </div>
+    </div>
+      <div id="warning_question_3" class="warning-box" style="display:none;">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-text">
+     Extensive loss or baldness may require professional advice. Please book a consultation for a personalized treatment plan.
+     <a href="https://elan-pharmacy.myshopify.com/pages/booking" class="link"> book your consultation now</a>
+  </div>
+</div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Has your hair loss been sudden (within the last six months), unexplained or patchy?
+      </label>
+      <p class="inline">For extensive hairloss, we recommend a professional consultation for the best course of action</p>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="question_4" value="Yes" data-question="Has your hair loss been sudden (within the last six months), unexplained or patchy?" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="question_4" data-question="Has your hair loss been sudden (within the last six months), unexplained or patchy?" value="No" required>
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+       <div id="warning_question_4" class="warning-box" style="display:none;">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-text">
+     Scalp conditions such as fungal infections or rapid hair loss should be addressed with a healthcare professional before using this product.
+     <a href="https://elan-pharmacy.myshopify.com/pages/booking" class="link"> book your consultation now</a>
+  </div>
+</div>
+
+    <!-- STEP 2: Medical History -->
+    <div class="form-field">
+      <label class="field-note">
+        Are you suffering from any scalp conditions? These include but are not limited to:
+      </label>
+      <ul>
+        <li>Fungal infection</li>
+        <li>Redness</li>
+        <li>Inflammation</li>
+        <li>Rapid hair loss</li>
+      </ul>
+      <p class="inline">Scalp conditions such as fungal infections or rapid hair loss should be addressed with a healthcare professional before using this product</p>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="question_5" value="Yes" data-question="Are you suffering from any scalp conditions? These include but are not limited to: Fungal infection, Redness, Inflammation, Rapid hair loss" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="question_5" data-question="Are you suffering from any scalp conditions? These include but are not limited to: Fungal infection, Redness, Inflammation, Rapid hair loss" value="No" required>
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+       <div id="warning_question_5" class="warning-box" style="display:none;">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-text">
+     For conditions such as cancer, unexplained weight loss, or autoimmune diseases, a consultation with a healthcare professional is required before proceeding with this product. 
+     <a href="https://elan-pharmacy.myshopify.com/pages/booking" class="link"> book your consultation now</a>
+  </div>
+</div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Have you been diagnosed with or are you undergoing investigation/treatment for any of the following? If yes, please give details:
+      </label>
+      <ul>
+        <li>Breast cancer, testicular cancer, prostate cancer</li>
+        <li>Another prostate condition</li>
+        <li>Rheumatoid arthritis or systemic lupus</li>
+        <li>Rapid unexplained weight loss</li>
+      </ul>
+      <p class="inline"> For conditions such as cancer, unexplained weight loss, or autoimmune diseases, we advise a consultation before proceeding with this product</p>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="question_6" value="Yes" data-question="Have you been diagnosed with or are you undergoing investigation/treatment for any of the following? If yes, please give details: Breast cancer, testicular cancer, prostate cancer, Another prostate condition, Rheumatoid arthritis or systemic lupus, Rapid unexplained weight loss" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="question_6"  value="No" data-question="Have you been diagnosed with or are you undergoing investigation/treatment for any of the following? If yes, please give details: Breast cancer, testicular cancer, prostate cancer, Another prostate condition, Rheumatoid arthritis or systemic lupus, Rapid unexplained weight loss" required>
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+       <div id="warning_question_6" class="warning-box" style="display:none;">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-text">
+      As you are taking immune-suppressing medications, it is important to consult with a healthcare professional before using this product.
+     <a href="https://elan-pharmacy.myshopify.com/pages/booking" class="link">book your consultation now</a>
+  </div>
+</div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Are you taking any medication which suppresses the immune system? (e.g. methotrexate)
+      </label>
+      <p class="inline"> As you are taking immune-suppressing medications, it’s important to consult with a healthcare professional before using this product</p>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="question_7" value="Yes" data-question="Are you taking any medication which suppresses the immune system? (e.g. methotrexate)" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="question_7" value="No" data-question="Are you taking any medication which suppresses the immune system? (e.g. methotrexate)" required>
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+       <div id="warning_question_7" class="warning-box" style="display:none;">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-text">
+     If you are allergic to any of the ingredients in this product, we advise booking a consultation before use. 
+     <a href="https://elan-pharmacy.myshopify.com/pages/booking" class="link"> book your consultation now</a>
+  </div>
+</div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Are you allergic to any of the following:
+      </label>
+      <ul>
+        <li>Minoxidil</li>
+        <li>Finasteride</li>
+        <li>Azelaic acid</li>
+        <li>Propylene Glycol</li>
+        <li>Purified water</li>
+      </ul>
+      <p class="inline">If you are allergic to any of the ingredients in this product, we advise booking a consultation before use</p>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="question_8" value="Yes" data-question="Are you allergic to any of the following: Minoxidil, Finasteride, Azelaic acid, Propylene Glycol, Purified water" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="question_8" value="No" data-question="Are you allergic to any of the following: Minoxidil, Finasteride, Azelaic acid, Propylene Glycol, Purified water">
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+       <div id="warning_question_8" class="warning-box" style="display:none;">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-text">
+    If you’ve experienced unwanted reactions to hair loss medication in the past, a consultation with a healthcare professional is recommended to ensure safety with this product. 
+    <a href="https://elan-pharmacy.myshopify.com/pages/booking"class="link"> book your consultation now</a>
+  </div>
+</div>
+
+    <!-- STEP 3: Medication Awareness -->
+    <div class="form-field">
+      <label class="field-note">
+        Have you experienced an unwanted reaction to any hair medication?
+      </label>
+      <p class="inline">If you've experienced unwanted reactions to hair loss medication in the past, it’s important to consult a healthcare professional before proceeding with this produc</p>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="question_9" value="Yes" data-question="Have you experienced an unwanted reaction to any hair medication?" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="question_9" value="No" data-question="Have you experienced an unwanted reaction to any hair medication?" required>
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+       <div id="warning_question_9" class="warning-box" style="display:none;">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-text">
+     It’s important to understand the potential side effects of this product. Please read the product information before continuing. 
+     <a href="https://elan-pharmacy.myshopify.com/pages/booking" class="link"> book your consultation now</a>
+  </div>
+</div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Are you aware that Finasteride Minoxidil formula (60ml) can cause possible side effects?
+      </label>
+      <p class="inline">Please make sure to read the product information to understand potential side effects</p>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="question_10" value="Yes" data-question="Are you aware that Finasteride Minoxidil formula (60ml) can cause possible side effects?" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="question_10" value="No" data-question="Are you aware that Finasteride Minoxidil formula (60ml) can cause possible side effects?" required>
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+       <div id="warning_question_10" class="warning-box" style="display:none;">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-text">
+    If you do not see improvements after 6-9 months, you should discontinue use. Please refer to the <a href="https://elan-pharmacy.myshopify.com/products/minoxidil-5-formula-60ml" class="link">product information</a> for full details.
+  </div>
+</div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Are you aware that you should stop taking Finasteride Minoxidil formula (60ml) if you do not see improvements after 6-9 months?
+      </label>
+      <p class="inline">If no improvement is seen after 6-9 months, please refer to the product information for guidance</p>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="question_11" value="Yes" data-question="Are you aware that you should stop taking Finasteride Minoxidil formula (60ml) if you do not see improvements after 6-9 months?" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="question_11" value="No" data-question="Are you aware that you should stop taking Finasteride Minoxidil formula (60ml) if you do not see improvements after 6-9 months?" required>
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+       <div id="warning_question_11" class="warning-box" style="display:none;">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-text">
+      You must confirm that the product is for your personal use, and you agree to follow all instructions and warnings. Please review the <a href="https://elan-pharmacy.myshopify.com/products/minoxidil-5-formula-60ml" class="link"> product information</a> and confirm before proceeding.
+  </div>
+</div>
+
+    <!-- STEP 4: Confirmations -->
+    <div class="form-field form-wide">
+      <label class="field-note">Please confirm the following:</label>
+      <p class="inline">You must confirm the following details to proceed. Please review the product information before continuing</p>
+      <ul>
+        <li>I have the capacity to make decisions about my own care and my responses are accurate to the best of my knowledge. I understand this is a non-emergency online service.</li>
+        <li>I am male and between 18 and 65 years of age.</li>
+        <li>I am purchasing Finasteride Minoxidil Formula (60ml) for my personal use and I understand this medication is currently unlicensed.</li>
+        <li>I agree to stop using this medication and contact my GP if I experience side effects including but not limited to depression, sexual dysfunction, lumps, pain, or growth in my chest tissue, symptoms of light-headedness or dizziness, or any issues with urination.</li>
+        <li>MHRA advice states that finasteride may cause sexual dysfunction (including decreased libido and erectile dysfunction) and psychiatric side effects that may persist after discontinuation of treatment</li>
+      </ul>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="question_12" value="Yes" data-question="Please confirm details 1:" required> <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="question_12" value="No" data-question="Please confirm details 1:" required> <span>No</span>
+        </label>
+      </div>
+    </div>
+       <div id="warning_question_12" class="warning-box" style="display:none;">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-text">
+     You must agree to all of the conditions to proceed with the order. Please ensure all information is accurate and review the product details before continuing.
+  </div>
+</div>
+
+    <div class="form-field form-wide">
+      <label class="field-note">Please confirm the following:</label>
+      <p class="inline">You must confirm the following details to proceed. Please review the product information before continuing</p>
+      <ul>
+        <li>Finasteride should not be used if my partner is or could be pregnant, or if we are planning a pregnancy in the next 12 weeks. Pregnant or breastfeeding women should not be exposed to this product.</li>
+        <li>I agree to read the frequently asked questions on the website and the Patient Information Leaflet (where available).</li>
+        <li>The pharmacist may access and store relevant information from my NHS summary care record if needed to prescribe safely</li>
+        <li>I will inform of any changes to my medical history. I agree that they may re-assess my suitability for treatment if necessary.</li>
+        <li>I understand the doctor will use the information I have given to prescribe safely for me.</li>
+      </ul>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="question_13" value="Yes" data-question="Please confirm details 2:" required> <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="question_13" value="No" data-question="Please confirm details 2:" required> <span>No</span>
+        </label>
+      </div>
+    </div>
+       <div id="warning_question_13" class="warning-box" style="display:none;">
+  <div class="warning-icon">⚠️</div>
+  <div class="warning-text">
+    You must agree to all of the conditions to proceed with the order. Please ensure all information is accurate and review the product details before continuing.
+  </div>
+</div>
+
+    <!-- STEP 5: Review & Submit -->
+    <div class="form-field form-wide">
+      <label style="font-weight:600; font-size:0.95rem;">
+        <input type="checkbox" name="confirm_accuracy" required> I confirm the information I have provided is accurate.
+      </label>
+      <label style="font-weight:600; font-size:0.95rem;">
+        <input type="checkbox" name="agree_treatment" required> I consent to my data being used for clinical assessment.
+      </label>
+    </div>
+    <div id="submission-warning" style="display:none; background-color: #fdecea; color: #b3261e; padding: 15px; border: 1px solid #f5c2c0; border-radius: 6px; margin-bottom: 15px; font-size: 14px; line-height: 1.5;">
+        <strong>Cannot Proceed:</strong><br>
+        You have answered options that indicate potential safety concerns. We strongly advise you to read the product information before proceeding to ensure the safe and effective use of the product. If needed, please book a consultation with a healthcare professional.
+    </div>
+    <div class="form-btns">
+      <input type="submit" name="checkout" class="btn-submit" value="Submit" />
+    </div>
+
+  </div>
+  <p id="form-status" style="margin-top:12px;font-size:0.9rem;color:#333;"></p>
+</form>
+  </div>
+
+</div>
+</div>
+</section>
+{% else %}
+<p style="margin-top:200px; text-align:center; font-size:56px; font-weight:400;">Please <a href="/customer_identity/login?return_to={{ request.path | url_encode }}">log in</a> to access this form.</p>
+{% endif %}
+
+<script>
+// Helper function to read a URL parameter (like ?variant=12345)
+function getUrlParameter(name) {
+    name = name.replace(/[\[]/, '\\[').replace(/[\]]/, '\\]');
+    var regex = new RegExp('[\\?&]' + name + '=([^&#]*)');
+    var results = regex.exec(location.search);
+    return results === null ? '' : decodeURIComponent(results[1].replace(/\+/g, ' '));
+};
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+   // ⭐️ FIX 2: Check the URL for the variant parameter and set the input value
+    const urlVariantId = getUrlParameter('variant');
+
+  
+
+    // Example: custom options (change these values as needed)
+    // enableConditionalWarning("question_4", ["Option A"]);
+
+    const formEl = document.getElementById("consultation_form");
+    const statusEl = document.getElementById("form-status");
+    const variantInput = document.getElementById("variant_id"); // Get the input field
+
+    if (!formEl) {
+        console.error("Form not found — script stopped.");
+        return;
+    }
+
+    if (urlVariantId && variantInput) {
+        // Populate the hidden input field with the ID from the URL
+        variantInput.value = urlVariantId;
+    } 
+
+    // ---------------------------------------------------------
+    // Flexible function for ANY condition on ANY question
+    // ---------------------------------------------------------
+    function enableConditionalWarning(questionName, triggerValues = []) {
+        const radios = document.querySelectorAll(`input[name="${questionName}"]`);
+        const warningBox = document.getElementById(`warning_${questionName}`);
+
+        if (!warningBox) return; // No warning box found → skip
+
+        radios.forEach(radio => {
+            radio.addEventListener("change", function () {
+                if (triggerValues.includes(this.value)) {
+                    warningBox.style.display = "block";  // show warning
+                } else {
+                    warningBox.style.display = "none";   // hide warning
+                }
+            });
+        });
+    }
+
+    // ---------------------------------------------------------
+    // CONFIGURE EACH QUESTION BELOW
+    // ---------------------------------------------------------
+
+    // Example: show warning 
+    enableConditionalWarning("question_1", ["Female"]);
+    enableConditionalWarning("question_2", ["Yes"]);
+    enableConditionalWarning("question_3", ["Patchy", "Bald"]);
+    enableConditionalWarning("question_4", ["Yes"]);
+    enableConditionalWarning("question_5", ["Yes"]);
+    enableConditionalWarning("question_6", ["Yes"]);
+    enableConditionalWarning("question_7", ["Yes"]);
+    enableConditionalWarning("question_8", ["Yes"]);
+    enableConditionalWarning("question_9", ["Yes"]);
+    enableConditionalWarning("question_10", ["No"]);
+    enableConditionalWarning("question_11", ["No"]);
+    enableConditionalWarning("question_12", ["No"]);
+    enableConditionalWarning("question_13", ["No"]);
+
+      // Automatically inject correct product URL into the warning link
+const productBacklink = document.getElementById("product_backlink");
+
+if (productBacklink && urlVariantId) {
+    // Build the actual product page URL
+    fetch(`/variants/${urlVariantId}.js`)
+        .then(response => response.json())
+        .then(variantData => {
+            if (variantData && variantData.product_handle) {
+                productBacklink.href = `/products/${variantData.product_handle}?variant=${urlVariantId}`;
+            }
+        })
+        .catch(err => console.error("Could not load variant data:", err));
+}
+
+    
+    // ------------------------------
+    // Handle form submission
+    // ------------------------------
+     formEl.addEventListener("submit", async function(e) {
+        e.preventDefault(); // Stop the default form submission
+        
+        // Get button and status elements
+        const submitBtn = e.target.querySelector('.btn-submit');
+        const submissionWarningEl = document.getElementById("submission-warning");
+        const statusEl = document.getElementById("form-status");
+
+        // ⭐️ STEP 1: Check for active warnings (YOUR ORIGINAL LOGIC RE-INTEGRATED)
+        const allWarningBoxes = document.querySelectorAll(".warning-box");
+        let hasActiveWarnings = false;
+
+        // Check if any warning box is currently visible (display is not 'none')
+        allWarningBoxes.forEach(box => {
+            if (box.style.display && box.style.display !== "none") {
+                hasActiveWarnings = true;
+            }
+        });
+
+        // If warnings exist, stop everything and show the message
+        if (hasActiveWarnings) {
+            if (submissionWarningEl) submissionWarningEl.style.display = "block";
+            // Scroll to the warning message so the user sees it
+            submissionWarningEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Ensure status message is cleared/set for warnings
+            if (statusEl) {
+                 statusEl.textContent = 'Please review the warnings above before proceeding.';
+                statusEl.style.color = 'red';
+            }
+            return; // STOP execution here
+        } else {
+            // If no warnings, hide the message and proceed
+            if (submissionWarningEl) submissionWarningEl.style.display = "none";
+        }
+
+        // ⭐️ STEP 2: Standard HTML5 Validation Check (for required fields like checkboxes)
+        if (!formEl.checkValidity()) {
+            formEl.reportValidity(); // Show native browser validation popups
+            return;
+        }
+
+        // ⭐️ STEP 3: IMMEDIATE FEEDBACK (Fixes the delay/double-click issue)
+        submitBtn.disabled = true;
+        submitBtn.value = "Saving Form Data..."; // Change button text
+        if (statusEl) {
+            statusEl.textContent = "Processing... please wait while we update your cart.";
+            statusEl.style.color = "#333";
+        }
+
+        // Get form data
+        const formData = new FormData(e.target);
+        const variantId = variantInput.value; 
+        const quantity = parseInt(document.getElementById("quantity").value, 10);
+        
+        // Check for missing variant ID (critical error)
+        if (!variantId || isNaN(parseInt(variantId, 10))) {
+            if (statusEl) {
+                statusEl.textContent = 'Error: Product variant ID is missing. Please go back to the product page and try again.';
+                statusEl.style.color = 'red';
+            }
+            console.error("Missing Variant ID. Aborting form submission.");
+            submitBtn.disabled = false;
+            submitBtn.value = "Submit";
+            return;
+        }
+        
+        // 4. Prepare Payload for /cart/add.js
+        const payload = {
+            id: variantId, 
+            quantity: quantity,
+            properties: {} 
+        };
+
+        // Loop through all form data and save it as line-item properties with full question text
+        formData.forEach((value, key) => {
+            // Skip standard fields
+            if (['id','quantity','variant','checkout','confirm_accuracy','agree_treatment'].includes(key)) return;
+
+            const inputEl = formEl.querySelector(`input[name="${key}"]:checked`);
+            const questionText = inputEl?.dataset?.question || key;
+
+            payload.properties[questionText] = value; // store full question + answer
+        });
+
+        // 5. Execute Cart Requests
+        try {
+            // Optional: Clear the cart first
+            await fetch("{{ routes.cart_clear_url }}", { 
+                method: "POST" 
+            });
+            
+            // Add the product with properties to cart
+            const addResponse = await fetch("{{ routes.cart_add_url }}", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            
+            // Check for success/failure
+            if (addResponse.ok) {
+                // Success: Redirect directly to the checkout page!
+                window.location.href = "/checkout";
+            } else {
+                // Error: Handle API error response
+                const errorData = await addResponse.json();
+                throw new Error(`Cart Add Error: ${errorData.description || 'Failed to add item.'}`);
+            }
+        } catch (error) {
+            console.error("Submission Error:", error);
+            
+            // Re-enable button and show user-facing error
+            submitBtn.disabled = false;
+            submitBtn.value = "Submit";
+            if (statusEl) {
+                statusEl.textContent = error.message.includes('Cart Add Error') ? error.message : 'Network error or unknown failure during submission.';
+                statusEl.style.color = 'red';
+            }
+        }
+    });
+
+});
+</script>
+
+
+
+
+<style>
+   .inline{
+    color:#818283ff;
+    font-size:12px;
+  }
+   .link {
+  color: #0066cc;         /* link blue */
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: #004a99;         /* darker blue on hover */
+  text-decoration: underline;
+}
+   .warning-box {
+    display: flex;
+    align-items: flex-start;
+    background: #fdecea;             /* light red background */
+    border: 1px solid #f5c2c0;       /* red border */
+    color: #b3261e;                  /* dark red text */
+    padding: 16px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.warning-icon {
+    font-size: 20px;
+    margin-right: 10px;
+    margin-top: 2px;
+}
+
+.warning-text {
+    line-height: 1.4;
+}
+  .form-btns{
+    display:flex;
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+  }
+     input[type="radio"] {
+    accent-color: #DAFF9D;
+  }
+   .field-note{
+    font-size:18px;
+    line-height:28px;
+}
+.consultation-form-inner{
+  padding:10px;
+  height:80vh;
+  overflow-y:auto;
+}
+  .image-side{
+    display:flex;
+    flex-direction:row;
+    gap:20px;
+    overflow:hidden;
+    height:80vh;
+  }
+
+  /* Style for the image itself - it's the first child in HTML */
+.image-side > img {
+  width: 50%; /* Image takes up 40% of the container width */
+  height: 100%; /* Image covers the full height */
+  object-fit: cover; /* Ensures the image covers the area without distortion */
+  border-radius:12px;
+}
+
+ 
+  /* Grid container for the images */
+.visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); /* Responsive grid */
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Hide the actual radio button circle */
+.visual-option input[type="radio"] {
+  display: none; 
+  /* Or use opacity: 0; position: absolute; if you have accessibility plugins */
+}
+
+/* The card styling */
+.visual-card {
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 5px;
+  height: 100%;
+}
+
+/* Image styling inside card */
+.visual-card img {
+  width:50px;
+   padding-bottom:10px;
+   object-fit: cover;
+}
+
+/* Text styling */
+.visual-label {
+  font-size: 0.85rem;
+  color: #666;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* HOVER STATE */
+.visual-card:hover {
+  border-color: #bbb;
+  background-color: #f9f9f9;
+}
+
+/* ✅ SELECTED STATE - This creates the blue border effect */
+.visual-option input[type="radio"]:checked + .visual-card {
+  border: 2px solid #193231; /* Dark blue border */
+  background-color: #DAFF9D; /* Very light blue background */
+  box-shadow:#193231;
+}
+
+.visual-option input[type="radio"]:checked + .visual-card .visual-label {
+  color: #000000;
+  font-weight: 400;
+}
+
+  .radio-group {
+  display: flex;
+  flex-direction:row;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  padding:10px;
+  background-color:#F5F5F5;
+  border:1px solid #EEEEEE;
+  border-radius:8px;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #333;
+  cursor: pointer;
+}
+
+.radio-option:hover{
+   border-color: #bbb;
+  background-color: #f9f9f9;
+}
+
+.radio-option input[type="radio"] {
+  width: 16px;
+  height: 16px;
+}
+
+
+
+.consultation-form-wrapper {
+  display:flex;
+  flex-direction:column;
+  max-width:88.9%;
+  padding:8px;
+  width:100%;
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.form-grid {
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  gap: 20px;
+}
+.form-field { display: flex; flex-direction: column; }
+.form-field.form-wide { grid-column: 1 / 3; }
+.form-field label { font-size: 0.9rem; margin-bottom: 6px; color: #333; }
+.form-field input, .form-field select, .form-field textarea {
+  padding: 12px; border: 1px solid #ccc; border-radius: 6px;
+  font-size: 0.95rem; transition: border 0.2s ease;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  border-color: #5c8b5f; outline: none;
+}
+.attach-note {
+  font-size: .8rem; color: #666; line-height: 1.4;
+  background: #f9fff8; border: 1px solid #d0e7d3;
+  border-radius: 6px; padding: 10px 12px;
+}
+.drop-area { border: 2px dashed #d5d5d5; border-radius: 12px; padding: 40px 20px; text-align: center; cursor: pointer; transition: all 0.25s ease; background-color: #fafafa; }
+.drop-area:hover, .drop-area.dragover { border-color: #123b2a; background-color: #f6fdf8; }
+.upload-content { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.upload-icon { width: 38px; height: 38px; margin-bottom: 10px; opacity: 0.9; }
+.upload-text { font-size: 1rem; font-weight: 500; color: #222; }
+.file-hint { font-size: 0.8rem; color: #888; margin-top: 6px; }
+.file-preview { border: 1px dashed #d0d0d0; border-radius: 12px; padding: 25px 20px; text-align: center; background-color: #f9fff8; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+.file-icon-wrapper { width: 40px; height: 50px; border: 2px solid #1d5c3b; border-radius: 6px; position: relative; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; }
+.file-type-label { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); background-color: #1d5c3b; color: #fff; font-size: 0.7rem; padding: 2px 4px; border-radius: 3px; font-weight: 600; }
+.file-name { font-weight: 600; font-size: 1rem; color: #1a3b29; margin-bottom: 4px; text-align: center; }
+.hidden { display: none !important; }
+.remove-file { position: absolute; top: 10px; right: 10px; background: #e74c3c; color: #fff; border: none; border-radius: 50%; width: 24px; height: 24px; line-height: 24px; text-align: center; font-size: 14px; cursor: pointer; transition: all 0.2s ease; }
+.remove-file:hover { background: #c0392b; }
+.btn-submit { grid-column: 1 / 3; padding: 14px 20px; background-color: #193231; color:#DAFF9D; border: none; border-radius: 12px; cursor: pointer; font-size: 1rem; margin-top: 20px; width: 100%; font-family:"Poppins" }
+.btn-submit:hover { background-color: #fff;  border:2px solid; color:#333333;}
+
+/* ===== Minimal multistep CSS (only step-specific styling) ===== */
+.form-step { display: none; }
+.form-step[style*="display: block"], .form-step[style*="display:block"] { /* no-op but keeps consistency */ }
+.next-btn,
+.back-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.next-btn {
+  background: #193231;
+  color: #DAFF9D;
+}
+.back-btn {
+  background: #efefef;
+  color: #333;
+}
+@media (max-width: 700px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-field.form-wide { grid-column: 1 / 2; }
+
+   
+}
+
+
+/* 🌟 FULL MOBILE RESPONSIVE FIX 🌟 */
+@media (max-width: 768px) {
+
+  /* Stack image + form vertically */
+  .image-side {
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+  }
+
+  /* Image takes full width */
+  .image-side > img {
+    width: 100%;
+    height: auto;
+    max-height: 320px;
+    object-fit: cover;
+  }
+
+  /* Let form breathe on mobile */
+  .consultation-form-inner {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  /* Reduce padding */
+  section {
+    padding-top:100px;
+  }
+
+  /* Tidy all form fields */
+  .form-grid {
+    gap: 16px;
+  }
+
+  /* Reduce big text sizes */
+  .field-note {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .radio-option {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  /* Buttons full width */
+  .form-btns {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    font-size: 1rem;
+    padding: 16px;
+  }
+}
+
+/* Super-small screens (below 480px) */
+@media (max-width: 480px) {
+
+  .field-note {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .radio-option {
+    font-size: 0.85rem;
+    padding: 8px;
+  }
+
+  .image-side > img {
+    max-height: 240px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Hairloss Form",
+
+  "settings": [
+
+    {"type": "range", "id": "padding_top", "label": "Padding Top", "step": 5 , "unit": "px", "min":0 , "max": 100, "default":100},
+    {"type": "range", "id": "padding_bottom", "label": "Padding Bottom", "step": 5 , "unit": "px", "min":0 , "max": 100, "default":0},
+    {"type": "range", "id": "padding_right", "label": "Padding Right", "step": 5 , "unit": "px", "min":0 , "max": 100, "default":0},
+    {"type": "range", "id": "padding_left", "label": "Padding Left", "step": 5 , "unit": "px", "min":0 , "max": 100, "default":0},
+    { "type": "image_picker", "id": "image_with_text_image","label": "Image" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color Scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding", "label": "Section Padding", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 40 }
+  ],
+  "presets": [{ "name": "Hairloss Form" }]
+}
+{% endschema %}

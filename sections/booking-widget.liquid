@@ -1,0 +1,135 @@
+{% comment %}
+BOOKING WIDGET SECTION
+Works with Google Apps Script Calendar backend.
+Appears as a section in the theme editor.
+{% endcomment %}
+
+<section class="booking-widget-section">
+  <h2>{{ section.settings.heading }}</h2>
+
+  <div class="booking-widget">
+    <!-- Date picker -->
+    <label for="booking-date">Select Date</label>
+    <input type="date" id="booking-date" required>
+
+    <!-- Time picker -->
+    <label for="booking-time">Select Time</label>
+    <select id="booking-time" required></select>
+
+    <!-- User info -->
+    <label for="booking-name">Your Name</label>
+    <input type="text" id="booking-name" required>
+
+    <label for="booking-email">Your Email</label>
+    <input type="email" id="booking-email" required>
+
+    <button id="book-now">Confirm Booking</button>
+    <p id="booking-result" style="margin-top:1rem;font-weight:600;"></p>
+
+    <hr style="margin:2rem 0;" />
+
+    <h3>Cancel Booking</h3>
+    <p style="font-size:0.9rem;">Paste your cancel code to free the slot again:</p>
+    <input type="text" id="cancel-token" placeholder="Cancel code">
+    <button id="cancel-btn">Cancel Booking</button>
+    <p id="cancel-result" style="margin-top:1rem;font-weight:600;"></p>
+  </div>
+</section>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxG4M03WdShrHs70qFAse_FJFZtilpaF0S8E97zeHtofs1bUnEyH1NzDL3XN0hiW0QN/exec";
+
+let activeDates = [];
+
+async function loadAvailableDates() {
+  const res = await fetch(SCRIPT_URL);
+  const data = await res.json();
+  activeDates = data.dates || [];
+}
+
+async function loadTimesForDate(dateStr) {
+  const res = await fetch(`${SCRIPT_URL}?date=${dateStr}`);
+  const data = await res.json();
+  const timeSelect = document.getElementById("booking-time");
+  timeSelect.innerHTML = "";
+
+  if (!data.times || data.times.length === 0) {
+    const opt = document.createElement("option");
+    opt.textContent = "No slots available";
+    timeSelect.appendChild(opt);
+    return;
+  }
+
+  data.times.forEach(slot => {
+    const opt = document.createElement("option");
+    opt.value = slot.id + "|" + slot.time;
+    opt.textContent = slot.time;
+    timeSelect.appendChild(opt);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  await loadAvailableDates();
+
+  const dateInput = document.getElementById("booking-date");
+  dateInput.min = new Date().toISOString().split("T")[0];
+
+  dateInput.addEventListener("change", e => {
+    const chosen = e.target.value;
+    if (!activeDates.includes(chosen)) {
+      const timeSelect = document.getElementById("booking-time");
+      timeSelect.innerHTML = "<option>No slots for this day</option>";
+      return;
+    }
+    loadTimesForDate(chosen);
+  });
+});
+
+document.addEventListener("click", async e => {
+  if (e.target.id === "book-now") {
+    const date = booking-date.value;
+    const time = booking-time.value;
+    const name = booking-name.value;
+    const email = booking-email.value;
+    if (!date || !time || !name || !email) {
+      booking-result.textContent = "Please fill all fields.";
+      return;
+    }
+    const slotId = time.split("|")[0];
+    const res = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({slotId, name, email})
+    });
+    const data = await res.json();
+    booking-result.textContent = data.error ? data.error : 
+      "Booked! Save this cancel code: " + data.token;
+    await loadAvailableDates();
+  }
+
+  if (e.target.id === "cancel-btn") {
+    const token = cancel-token.value;
+    if (!token) { cancel-result.textContent = "Enter your cancel code."; return; }
+    const res = await fetch(`${SCRIPT_URL}?token=${encodeURIComponent(token)}`, {method:"DELETE"});
+    const data = await res.json();
+    cancel-result.textContent = data.message || data.error;
+    await loadAvailableDates();
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "Booking Widget",
+  "tag": "section",
+  "class": "booking-widget-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Book a Time Slot"
+    }
+  ]
+}
+{% endschema %}

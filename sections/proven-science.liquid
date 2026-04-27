@@ -1,0 +1,162 @@
+{% comment %}
+  Section: Proven science (3-up)
+  Usage: Add this to sections/proven-science.liquid, then add the section in the Theme Editor.
+{% endcomment %}
+
+<section class="proven-science" id="proven-science-{{ section.id }}">
+  <div class="proven-science__container">
+    {% if section.settings.heading != blank %}
+      <h2 class="proven-science__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p class="proven-science__subheading">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    <div class="proven-science__grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'stage' %}
+          <article class="stage" {{ block.shopify_attributes }}>
+            <div class="stage__media">
+              {% if block.settings.image != blank %}
+                <img
+                  src="{{ block.settings.image | image_url: width: 1000 }}"
+                  alt="{{ block.settings.image_alt | default: block.settings.period_label | escape }}"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                  loading="lazy"
+                >
+              {% else %}
+                <div class="stage__placeholder" role="img" aria-label="{{ block.settings.period_label | default: 'Stage image' }}"></div>
+              {% endif %}
+            </div>
+
+            {% if block.settings.period_label != blank %}
+              <p class="stage__label">{{ block.settings.period_label }}</p>
+            {% endif %}
+
+            <div class="stage__progress" role="img" aria-label="Progress indicator at {{ block.settings.progress }} percent">
+              <div class="stage__bar" aria-hidden="true">
+                <span class="stage__fill" style="width: {{ block.settings.progress }}%"></span>
+                <span class="stage__thumb" style="left: {{ block.settings.progress }}%"></span>
+              </div>
+            </div>
+
+            {% if block.settings.metric_rich != blank %}
+              <div class="stage__metric rte">
+                {{ block.settings.metric_rich }}
+              </div>
+            {% endif %}
+
+            {% if block.settings.caption != blank %}
+              <p class="stage__caption">{{ block.settings.caption }}</p>
+            {% endif %}
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <style>
+    /* enforce a 5-color palette and accessible contrasts */
+    #proven-science-{{ section.id }} {
+      --bg: #f6f7f1;
+      --text: #111417;
+      --muted: #333333;
+      --brand: #DEF59E;
+      --card: #DEF59E;
+    }
+
+    .proven-science { background: var(--bg); color: var(--text); padding: 48px 0; }
+    .proven-science__container {width:100%; max-width:88.9%; margin: 0 auto;}
+    .proven-science__heading { font-size: clamp(28px, 3.6vw, 56px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .proven-science__subheading { max-width: 920px; color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0 0 28px; }
+
+    .proven-science__grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+    @media (min-width: 900px) { .proven-science__grid { grid-template-columns: repeat(3, 1fr); gap: 28px; } }
+
+    .stage { display: flex; flex-direction: column; gap: 14px; }
+    .stage__media img, .stage__placeholder { width: 100%; border-radius: 14px; object-fit: contain; background: #e7eadf; }
+    .stage__label { font-size: 28px; font-weight: 700; margin: 2px 0 0; }
+
+    /* Progress */
+    .stage__progress { margin-top: 2px; }
+    .stage__bar { position: relative; height: 12px; background: #193231; border-radius: 999px; }
+    .stage__fill { position: absolute; left: 0; top: 0; bottom: 0; background: #DAFF9D; border-radius: 999px; border: 3px solid #193231;}
+    .stage__thumb {
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      width: 18px; height: 18px; background: var(--brand);
+      border: 3px solid var(--card); border-radius: 999px; box-shadow: 0 0 0 2px rgba(22,163,74,.3);
+    }
+
+    .stage__metric { background: var(--card); border-radius: 12px; padding: 16px 18px; border: 1px solid rgba(0,0,0,0.06); font-size: 22px; line-height: 1.4; }
+    .stage__metric p { margin: 0; }
+    .stage__metric strong { font-size: 22px; }
+
+    .stage__caption { color: var(--muted); font-size: 16px; line-height: 1.6; margin: 0; }
+  </style>
+</section>
+
+{% schema %}
+{
+  "name": "Proven science (3-up)",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "It’s proven science, not quick fixes" },
+    {
+        "type": "select",
+        "id": "heading_size",
+        "label": "Heading Size",
+        "default":"h2",
+        "options": [
+            {"value": "h2",
+                "label": "H2"
+            },
+            {
+                "value": "h3",
+                "label": "H3"
+            },
+            {
+                "value": "h4",
+                "label": "H4"
+            },
+            {
+                "value": "h5",
+                "label": "H5"
+            },
+            {
+                "value": "h6",
+                "label": "H6"
+            }
+        ]
+    },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "With Élan, weight loss is grounded in clinically proven treatments and guided by expert pharmacists, helping you achieve safe, sustainable progress, not short-term fads." }
+  ],
+  "blocks": [
+    {
+      "type": "stage",
+      "name": "Stage",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_alt", "label": "Image alt text" },
+        { "type": "text", "id": "period_label", "label": "Period label", "default": "In weeks" },
+        { "type": "range", "id": "progress", "label": "Progress position (%)", "min": 0, "max": 100, "step": 1, "default": 35 },
+        {
+          "type": "richtext",
+          "id": "metric_rich",
+          "label": "Metric highlight (rich text)",
+          "default": "<p><strong>1–2 lbs</strong> (0.5–1kg) per week</p>"
+        },
+        {
+          "type": "textarea",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Most people start to see steady progress within weeks, when treatment is combined with healthy habits and support."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    { "name": "Proven science (3-up)", "blocks": [ { "type": "stage" }, { "type": "stage" }, { "type": "stage" } ] }
+  ]
+}
+{% endschema %}

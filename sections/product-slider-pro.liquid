@@ -1,0 +1,446 @@
+<style>
+.product-slider-pro {
+  position: relative;
+  overflow: hidden;
+  padding: 50px 0;
+}
+
+.product-slider-pro.page-width {
+
+  max-width: 88.9%;
+  width:100%;
+  margin: 0 auto;
+}
+
+/* === HEADINGS === */
+.product-slider-pro h2.pro-heading {
+  font-family: Quincy CF, serif;
+  font-weight: 400;
+  text-align: center;
+  color: rgba(51, 51, 51, 1);
+  margin-bottom: 40px;
+}
+
+.product-slider-pro p.pro-subtext {
+  text-align: center;
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+/* === PRODUCT GRID (desktop default) === */
+.product-slider-pro .pro-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 3), 1fr);
+  gap: var(--gap, 24px);
+  align-items: stretch; /* Equal card height */
+}
+
+/* Each card same height, consistent layout */
+.pro-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 16px;
+  box-sizing: border-box;
+  transition: transform 0.25s ease;
+  height: 100%;
+  overflow: hidden;
+  text-align: left;
+}
+
+.pro-card:hover {
+  transform: translateY(-4px);
+}
+
+.pro-card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* === FIXED HEIGHT IMAGE WRAPPER === */
+.pro-card .pro-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* keep same height for all images */
+   /* neutral background behind contain images */
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pro-card img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain !important;
+  display: block;
+}
+
+/* === CONTENT === */
+.pro-card h3 {
+  font-family: "Quincy CF";
+  color: #333333;
+  font-size: 28px;
+  font-weight:400;
+  line-height:30px;
+  margin: 16px;
+  min-height: 3em;
+  display: flex;
+  align-items: center;
+}
+
+.pro-card p {
+  font-family: Poppins, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 26px;
+  color: rgba(51, 51, 51, 1);
+  margin: 0 16px;
+}
+
+/* Button stays at bottom */
+.pro-card a.pro-button {
+  font-family: Poppins, sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 100%;
+  text-align: center;
+  color: rgba(218, 255, 157, 1);
+  background: rgba(25, 50, 49, 1);
+  padding: 15px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+  margin: 16px;
+  margin-top: auto;
+  align-self: stretch;
+}
+
+.pro-card a.pro-button:hover {
+  background: #333;
+}
+
+/* === MOBILE SLIDER === */
+@media (max-width: 768px) {
+  .product-slider-pro {
+    padding: 60px 5.56%;
+  }
+
+  .product-slider-pro.page-width {
+   
+    max-width: 100%;
+  }
+
+  .product-slider-pro h2.pro-heading {
+    font-size: 34px !important;
+    line-height: 44px !important;
+  }
+
+  .product-slider-pro .pro-grid {
+    display: flex !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    scroll-behavior: smooth;
+    align-items: stretch;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .product-slider-pro .pro-card {
+    flex: 0 0 100%; /* show one full card + peek next */
+    scroll-snap-align: start;
+    height: 100%;
+  }
+
+  /* Navigation */
+  .pro-nav-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.5rem;
+    gap: 20px;
+  }
+
+  .pro-arrow {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pro-arrow svg {
+    width: 30px;
+    height: 30px;
+    stroke: rgba(25, 50, 49, 1);
+    stroke-width: 2;
+  }
+
+  .pro-dots-wrapper {
+    background: #0b2f2f;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    border-radius: 8px;
+  }
+
+  .pro-dot {
+    width: 6px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.35s ease;
+    flex-shrink: 0;
+  }
+
+  .pro-dot.active {
+    width: 32px;
+    height: 6px;
+    background: #c9f38b;
+    border-radius: 999px;
+  }
+
+  .pro-prev,
+  .pro-next {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .pro-prev.disabled,
+  .pro-next.disabled {
+    opacity: 0.3;
+    pointer-events: none;
+    transform: scale(0.9);
+  }
+}
+
+/* Hide nav controls on desktop */
+@media (min-width: 769px) {
+  .pro-nav-wrapper {
+    display: none;
+  }
+}
+</style>
+
+
+
+<div id="productslider" class="product-slider-pro {% if section.settings.width == 'page' %}page-width{% endif %} section-{{ section.id }}">
+  {% if section.settings.heading != blank %}
+    <h2 class="pro-heading" style="font-size: {{ section.settings.heading_size }}px;">
+      {{ section.settings.heading | escape }}
+    </h2>
+  {% endif %}
+
+  {% if section.settings.subtext != blank %}
+    <p class="pro-subtext">{{ section.settings.subtext | escape }}</p>
+  {% endif %}
+
+  {% if collection and collection.products_count > 0 %}
+    <div class="pro-grid" style="--columns: {{ section.settings.columns }}; --gap: {{ section.settings.gap }}px;">
+      {% for product in collection.products limit: section.settings.product_limit %}
+        <div class="pro-card" {{ block.shopify_attributes }}>
+          <a href="{{ product.url }}">
+            {% if product.featured_image %}
+           <div class="pro-image-wrapper">
+               <img
+                src="{{ product.featured_image | image_url: width: 600}}"
+                alt="{{ product.title | escape }}"
+              >
+           </div>
+            {% endif %}
+          </a>
+
+          <h3>{{ product.title }}</h3>
+          
+          <a href="{{ product.url }}" class="pro-button">
+            {{ section.settings.button_text }}
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p style="text-align:center;">No products found in this collection.</p>
+  {% endif %}
+
+  <!-- ✅ Mobile Navigation -->
+  <div class="pro-nav-wrapper">
+    <button class="pro-arrow pro-prev" aria-label="Previous">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6"/></svg>
+    </button>
+
+    <div class="pro-dots-wrapper">
+      {% for product in collection.products limit: section.settings.product_limit %}
+        <div class="pro-dot" data-slide="{{ forloop.index0 }}"></div>
+      {% endfor %}
+    </div>
+
+    <button class="pro-arrow pro-next" aria-label="Next">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M9 6L15 12L9 18"/></svg>
+    </button>
+  </div>
+
+  {% for block in section.blocks %}
+    {% render block %}
+  {% endfor %}
+</div>
+
+<script>
+document.addEventListener("shopify:section:load", initProductSlider);
+document.addEventListener("DOMContentLoaded", initProductSlider);
+
+function initProductSlider() {
+  document.querySelectorAll(".product-slider-pro").forEach(section => {
+    const track = section.querySelector(".pro-grid");
+    const dots = [...section.querySelectorAll(".pro-dot")];
+    const cards = [...section.querySelectorAll(".pro-card")];
+    const prev = section.querySelector(".pro-prev");
+    const next = section.querySelector(".pro-next");
+    if (!track || !cards.length) return;
+
+    let index = 0;
+    const isMobile = () => window.innerWidth <= 768;
+
+    function scrollToIndex(i) {
+      if (!isMobile()) return;
+      const card = cards[i];
+      if (card) {
+        track.scrollTo({ left: card.offsetLeft - 16, behavior: "smooth" });
+        index = i;
+        update();
+      }
+    }
+
+    function update() {
+      if (!isMobile()) return;
+      dots.forEach(d => d.classList.remove("active"));
+      dots[index]?.classList.add("active");
+      prev?.classList.toggle("disabled", index <= 0);
+      next?.classList.toggle("disabled", index >= cards.length - 1);
+    }
+
+    prev?.addEventListener("click", () => { index = Math.max(0, index - 1); scrollToIndex(index); });
+    next?.addEventListener("click", () => { index = Math.min(cards.length - 1, index + 1); scrollToIndex(index); });
+
+    track.addEventListener("scroll", () => {
+      const width = cards[0].offsetWidth + 16;
+      index = Math.round(track.scrollLeft / width);
+      update();
+    });
+
+    window.addEventListener("resize", update);
+    update();
+  });
+}
+</script>
+
+{% schema %}
+{
+  "name": "Product Slider Pro",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Care across every stage of life"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Size (px)",
+      "min": 20,
+      "max": 72,
+      "step": 2,
+      "default": 56
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Explore products from this collection."
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Section Width",
+      "options": [
+        { "value": "page", "label": "Page Width" },
+        { "value": "full", "label": "Full Width" }
+      ],
+      "default": "page"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop Columns",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Grid Gap",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "label": "Number of Products to Show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "View product"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Custom text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "content",
+          "label": "Text",
+          "default": "Add your custom block here."
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Custom image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Slider Pro",
+      "category": "Collection"
+    }
+  ]
+}
+{% endschema %}

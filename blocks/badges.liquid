@@ -1,0 +1,81 @@
+{% schema %}
+{
+  "name": "Product Selector",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "First Button Label",
+      "default": "Tirzepatide"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Second Button Label",
+      "default": "Injection"
+    },
+    
+    {
+        "type": "text",
+      "id": "button_3_label",
+      "label": "Second Button Label",
+      "default": "Injection"
+
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Selector"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  .product-selector {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+    
+  }
+
+  .selector-button {
+    padding:8px 16px;
+    border: 2px solid #333333;
+    border-radius: 24px;
+    background-color: transparent;
+    font-size: 16px;
+    font-weight: 400;
+    font-family: "Quincy CF" !important;
+    line-height:20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #333333;
+  }
+
+ 
+
+</style>
+
+<div class="product-selector">
+  {% if block.settings.button_1_label != blank %}
+    <button class="selector-button " data-option="1">
+      {{ block.settings.button_1_label }}
+    </button>
+  {% endif %}
+
+  {% if block.settings.button_2_label != blank %}
+    <button class="selector-button" data-option="2">
+      {{ block.settings.button_2_label }}
+    </button>
+  {% endif %}
+
+  {% if block.settings.button_3_label != blank %}
+    <button class="selector-button" data-option="3">
+      {{ block.settings.button_3_label }}
+    </button>
+  {% endif %}
+</div>
+
+

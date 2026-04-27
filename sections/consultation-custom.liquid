@@ -1,0 +1,366 @@
+{% comment %}
+  Section: Proven science (3-up)
+  Usage: Add this to sections/proven-science.liquid, then add the section in the Theme Editor.
+{% endcomment %}
+
+<section class="proven-science" id="proven-science-{{ section.id }}">
+     <div class="proven-science__decoration">
+         <img 
+      src="https://cdn.shopify.com/s/files/1/0921/4761/4023/files/Wave_Line_Loader_2.gif?v=1763120257" 
+      alt="Unique image" 
+      class="unique" 
+    />
+    </div>
+  <div class="proven-science__container">
+    <!-- Added decorative element -->
+ 
+    
+    {% if section.settings.heading != blank %}
+      <h2 class="proven-science__heading" style="text-align:{{ section.settings.heading_alignment }}">{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p class="proven-science__subheading" style="text-align:{{ section.settings.text_alingment }}">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    <div class="proven-science__grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'stage' %}
+          <article class="stage" {{ block.shopify_attributes }}>
+            <div class="stage__media">
+              {% if block.settings.image != blank %}
+                <img
+                  src="{{ block.settings.image | image_url: width: 1000 }}"
+                  alt="{{ block.settings.image_alt | default: block.settings.period_label | escape }}"
+                  width="{{ block.settings.image.width }}"
+                  height="{{ block.settings.image.height }}"
+                  loading="lazy"
+                >
+              {% else %}
+                <div class="stage__placeholder" role="img" aria-label="{{ block.settings.period_label | default: 'Stage image' }}"></div>
+              {% endif %}
+            </div>
+
+            <!-- Updated progress bar styling -->
+            <div class="stage__progress" role="img" aria-label="Progress indicator at {{ block.settings.progress }} percent">
+              <div class="stage__bar" aria-hidden="true">
+                <span class="stage__fill" style="width: {{ block.settings.progress }}%"></span>
+                <span class="stage__thumb" style="left: {{ block.settings.progress }}%"></span>
+              </div>
+              <span class="stage__progress-text">{{ block.settings.progress }}%</span>
+            </div>
+
+            <!-- Added numbered badge -->
+            <div class="stage__header">
+              <div class="stage__badge">{{ forloop.index }}</div>
+              <div>
+                {% if block.settings.period_label != blank %}
+                  <p class="stage__label">{{ block.settings.period_label }}</p>
+                {% endif %}
+              </div>
+            </div>
+
+            {% if block.settings.metric_rich != blank %}
+              <div class="stage__metric">
+                {{ block.settings.metric_rich }}
+              </div>
+            {% endif %}
+
+            {% if block.settings.caption != blank %}
+              <p class="stage__caption">{{ block.settings.caption }}</p>
+            {% endif %}
+
+            <!-- Added button -->
+            {% if block.settings.button_text != blank %}
+              <a href="{{ block.settings.button_link }}" class="stage__button">{{ block.settings.button_text }}</a>
+            {% endif %}
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <style>
+    
+    /* enforce a 5-color palette and accessible contrasts */
+    #proven-science-{{ section.id }} {
+      --bg: #faf8f5;
+      --text: #2c2c2c;
+      --muted: #666666;
+      --brand: #c9b8e4;
+      --accent: #DAFF9D;
+      --card: #F5ECE5;
+      --dark: #193231;
+    }
+
+    .proven-science { 
+      background: var(--bg); 
+      color: var(--text); 
+      padding: 48px 0;
+      position: relative;
+    }
+
+    /* Added decorative element styling */
+    .proven-science__decoration {
+      display:block;
+      position: absolute;
+      
+      width: 270px;
+      height: 270px;
+      top:0;
+      rotate:30.47deg;
+    }
+
+    .proven-science__container {
+      width: 100%; 
+      max-width: 88.9%; 
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .proven-science__heading { 
+      font-size: clamp(34px, 3.6vw, 56px); 
+      line-height: 1.2; 
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .proven-science__subheading { 
+      color: var(--muted); 
+      font-size: 18px; 
+      line-height: 1.6; 
+      padding:20px 0;
+    }
+
+    .proven-science__grid { 
+      display: grid; 
+      grid-template-columns: 1fr; 
+      gap: 28px;
+    }
+    @media (min-width: 900px) { 
+      .proven-science__grid { 
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 28px; 
+      } 
+    }
+
+    .stage { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 16px;
+      background: var(--card);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .stage:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    }
+
+    .stage__media img, .stage__placeholder { 
+      width: 100%; 
+      height: auto;
+      border-radius: 12px; 
+      object-fit: contain !important;
+      background: #e7eadf; 
+    }
+
+    /* Updated progress bar styling */
+    .stage__progress { 
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stage__bar { 
+      position: relative; 
+      height: 10px; 
+      background: #193231; 
+      border-radius: 999px;
+      flex: 1;
+    }
+
+    .stage__fill { 
+      position: absolute; 
+      left: 0; 
+      top: 0; 
+      bottom: 0; 
+      background: var(--accent); 
+      border-color:#193231; 
+      border:3px solid;
+      border-radius: 999px;
+    }
+
+    .stage__thumb {
+      position: absolute; 
+      top: 50%; 
+      transform: translate(-50%, -50%);
+      width: 16px; 
+      height: 16px; 
+      background: var(--accent);
+      border: 2px solid var(--card); 
+      border-radius: 999px; 
+      box-shadow: 0 0 0 2px rgba(168, 213, 186, 0.3);
+    }
+
+    .stage__progress-text {
+      font-size: 14px;
+      font-weight: 300;
+      min-width: 40px;
+      text-align: right;
+    }
+
+    /* Added header with badge styling */
+    .stage__header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .stage__badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background:#B18D71;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+
+    .stage__label { 
+      font-size: 18px; 
+      font-weight:400; 
+      margin: 0;
+      color: var(--text);
+    }
+
+    .stage__metric {
+      padding: 0;
+      font-size: 16px; 
+      line-height: 1.4;
+    }
+
+    .stage__metric p { 
+      margin: 0; 
+      color: var(--text);
+    }
+
+    .stage__metric strong { 
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .stage__caption { 
+      font-size: 14px; 
+      line-height: 1.6; 
+      margin: 0;
+      flex-grow: 1;
+    }
+
+    /* Added button styling */
+    .stage__button {
+      display: inline-block;
+      padding: 12px 24px;
+      background: var(--dark);
+      color:#DAFF9D;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 300;
+      text-align: center;
+      transition: background 0.3s ease;
+      margin-top: 8px;
+    }
+
+    .stage__button:hover {
+      background: #0f2a2a;
+    }
+
+    @media (max-width: 480px) {
+    .proven-science__decoration {
+    display:none;  
+    }
+  
+}
+
+
+  </style>
+</section>
+
+{% schema %}
+{
+  "name": "Proven science (3-up)",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How our weight loss consultancy works" },
+    {
+        "type": "select",
+        "id": "heading_alignment",
+        "label": "Heading Alignment",
+        "default":"center",
+        "options": [
+            {"value": "center", "label": "Center"},
+            {"value": "left", "label": "Left"},
+            {"value": "right", "label": "Right"}
+        ]
+    },
+    {
+        "type": "select",
+        "id": "text_alingment",
+        "label": "Text alignment",
+        "default":"center",
+        "options": [
+            {"value": "center", "label": "Center"},
+            {"value": "right", "label": "Right"},
+            {"value": "left", "label": "Left"}
+        ]
+    },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "We've made it simple, private, and stress-free for you." }
+  ],
+  "blocks": [
+    {
+      "type": "stage",
+      "name": "Stage",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_alt", "label": "Image alt text" },
+        { "type": "text", "id": "period_label", "label": "Step title", "default": "Complete your health profile" },
+        { "type": "range", "id": "progress", "label": "Progress position (%)", "min": 0, "max": 100, "step": 1, "default": 35 },
+        {
+          "type": "richtext",
+          "id": "metric_rich",
+          "label": "Metric highlight (rich text)",
+          "default": "<p><strong>Step 1</strong></p>"
+        },
+        {
+          "type": "textarea",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Fill out the secure form with your personal information, health concerns, and any medical history or prescriptions you may have."
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text",
+          "default": "Get started"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    { "name": "consultation custom", "blocks": [ { "type": "stage" }, { "type": "stage" }, { "type": "stage" } ] }
+  ]
+}
+{% endschema %}

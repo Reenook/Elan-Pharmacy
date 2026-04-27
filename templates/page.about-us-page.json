@@ -1,0 +1,658 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "content_direction": "column",
+        "gap": 32,
+        "color_scheme": "",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      }
+    },
+    "hero_JnLbiz": {
+      "type": "hero",
+      "blocks": {
+        "group_zeRBRT": {
+          "type": "group",
+          "name": "t:names.group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 0,
+            "width": "fill",
+            "custom_width": 50,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fill",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_aBE3ir": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 20,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 30,
+                "padding-block-end": 30,
+                "padding-inline-start": 10,
+                "padding-inline-end": 10
+              },
+              "blocks": {
+                "text_yz6DcF": {
+                  "type": "text",
+                  "name": "t:names.heading",
+                  "settings": {
+                    "text": "<h1>Expert care, designed around you</h1>",
+                    "width": "fit-content",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "3.5rem",
+                    "line_height": "normal",
+                    "letter_spacing": "tight",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "text_EiVU66": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>Élan Pharmacy is a British-born, pharmacist-led wellness platform designed to make healthcare feel effortless. We provide safe, discreet access to clinically backed treatments for weight management, hair and skin health, lifestyle support, and other wellness needs. Inspired by the French word élan meaning vitality and distinctive flair our mission is simple: blend trusted medical expertise with elegant, patient-led care that puts you first.</p>",
+                    "width": "fit-content",
+                    "max_width": "none",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_yz6DcF",
+                "text_EiVU66"
+              ]
+            },
+            "group_GY8kYV": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-end",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 22,
+                "width": "custom",
+                "custom_width": 50,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fill",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "image_mfzgGx": {
+                  "type": "image",
+                  "name": "t:names.image",
+                  "settings": {
+                    "image": "shopify://shop_images/Rectangle_34624777_1.webp",
+                    "link": "",
+                    "image_ratio": "adapt",
+                    "width": "fill",
+                    "custom_width": 100,
+                    "width_mobile": "fill",
+                    "custom_width_mobile": 100,
+                    "height": "fill",
+                    "border": "none",
+                    "border_width": 1,
+                    "border_opacity": 100,
+                    "border_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "image_mfzgGx"
+              ]
+            }
+          },
+          "block_order": [
+            "group_aBE3ir",
+            "group_GY8kYV"
+          ]
+        }
+      },
+      "block_order": [
+        "group_zeRBRT"
+      ],
+      "custom_css": [
+        ".hero__content-wrapper {padding-left: 4.17%;}",
+        "@media (max-width: 1024px) {.hero__content-wrapper {padding-left: 0% !important; }}"
+      ],
+      "name": "t:names.hero",
+      "settings": {
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/Rectangle_34624755_5.png",
+        "media_type_2": "image",
+        "video_2": "shopify://files/videos/Untitled design.mp4",
+        "link": "",
+        "open_in_new_tab": false,
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "center",
+        "align_baseline": true,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 24,
+        "section_width": "full-width",
+        "section_height": "full-screen",
+        "section_height_custom": 50,
+        "color_scheme": "scheme-5ceb2b38-7502-4373-9a09-c5f87e7ae4b7",
+        "toggle_overlay": false,
+        "overlay_color": "#12121266",
+        "overlay_style": "solid",
+        "gradient_direction": "to bottom",
+        "blurred_reflection": false,
+        "reflection_opacity": 75,
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "section_qgfPMe": {
+      "type": "section",
+      "blocks": {
+        "group_GXqxgA": {
+          "type": "group",
+          "name": "t:names.group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "icon_PikrMP": {
+              "type": "icon",
+              "name": "t:names.icon",
+              "settings": {
+                "icon": "price_tag",
+                "image_upload": "shopify://shop_images/Group_1577709956.png",
+                "width": 24,
+                "link": "",
+                "open_in_new_tab": false
+              },
+              "blocks": {}
+            },
+            "text_rNFWAN": {
+              "type": "text",
+              "name": "t:names.heading",
+              "settings": {
+                "text": "<h2>Our Story</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "group_8XAFpC": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "divider_PeqUpn": {
+                  "type": "_divider",
+                  "name": "t:names.divider",
+                  "settings": {
+                    "thickness": 3.5,
+                    "corner_radius": "square",
+                    "width_percent": 71,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "divider_PeqUpn"
+              ]
+            },
+            "group_CXwAYT": {
+              "type": "group",
+              "name": "t:names.group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_NVLjMP": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p><em>“Élan was created with a clear purpose: to bring warmth and trust back into healthcare. Too many online services felt rushed, faceless, or overly clinical,  leaving people overwhelmed and unsupported.<br/><br/>We wanted to change that. Guided by traditional British pharmacy values and a French sense of calm and elegance, we built Élan to combine medical expertise with a human touch. Care that feels safe, empathetic, and made for real life.”</em></p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "var(--color-foreground)",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_NVLjMP"
+              ]
+            }
+          },
+          "block_order": [
+            "icon_PikrMP",
+            "text_rNFWAN",
+            "group_8XAFpC",
+            "group_CXwAYT"
+          ]
+        }
+      },
+      "block_order": [
+        "group_GXqxgA"
+      ],
+      "custom_css": [
+        ".section--page-width {width: 100%; max-width: 88.9%; margin: 0 auto;}",
+        ".divider {color: #25252599;}"
+      ],
+      "name": "t:names.custom_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 12,
+        "section_width": "page-width",
+        "section_height": "medium",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "more_cards_drUGDb": {
+      "type": "more-cards",
+      "name": "More cards",
+      "settings": {
+        "heading_alingment": "center",
+        "padding_top": 100,
+        "padding_bottom": 50,
+        "padding_left": 0,
+        "padding_right": 0,
+        "card_1_hover_outline_color": "#98bfbf",
+        "card_2_hover_outline_color": "#ee9e5f",
+        "card_3_hover_outline_color": "#b1d552",
+        "card_4_hover_outline_color": "#8dc0ef",
+        "card_5_hover_outline_color": "#7dd4d2",
+        "card_6_hover_outline_color": "#bc9afc",
+        "section_width": "page",
+        "heading": "Why choose Élan",
+        "heading_size": "h2",
+        "grid_gap": 20,
+        "card_radius": 16,
+        "card_angle": 0,
+        "card_opacity": 100,
+        "hover_lift": 4,
+        "outline_width": 4,
+        "text_color": "#333333",
+        "text_size": 22,
+        "text_weight": "600",
+        "text_padding": 24,
+        "icon_custom_size": "150px",
+        "icon_padding": 24,
+        "card_icon_1": "shopify://shop_images/Vector_Stroke.png",
+        "card_bg_1": "#e8eded",
+        "card_text_1": "<p>Expert care, every step of the way</p>",
+        "card_link_1": "",
+        "card_icon_2": "shopify://shop_images/Group_7.png",
+        "card_bg_2": "#f5ece5",
+        "card_text_2": "<p>A personalized experience shaped around you</p>",
+        "card_link_2": "",
+        "card_icon_3": "shopify://shop_images/OBJECT_2.png",
+        "card_bg_3": "#e9f4cc",
+        "card_text_3": "<p>Private, trusted, and discreet</p>",
+        "card_link_3": "",
+        "card_icon_4": "shopify://shop_images/Group_3.png",
+        "card_bg_4": "#d5e6f6",
+        "card_text_4": "<p>Clear guidance with every decision</p>",
+        "card_link_4": "",
+        "card_icon_5": "shopify://shop_images/OBJECT_3.png",
+        "card_bg_5": "#bfe5e4",
+        "card_text_5": "<p>Committed to long-term wellbeing</p>",
+        "card_link_5": "",
+        "card_icon_6": "shopify://shop_images/safe.png",
+        "card_bg_6": "#dacaf8",
+        "card_text_6": "<p>Science-backed care with no shortcuts</p>",
+        "card_link_6": ""
+      }
+    },
+    "promise_hero_6QcKDf": {
+      "type": "promise-hero",
+      "name": "Promise Hero",
+      "settings": {
+        "heading": "Our promise",
+        "description": "At Élan, you’ll never feel like just another file or prescription. Whether you’re taking your first step toward weight loss or focusing on long-term lifestyle and wellbeing, our team supports you with warmth, discretion, and trusted clinical guidance. Our promise is simple: real care, delivered with empathy and expertise, every time.",
+        "image": "shopify://shop_images/people-sportswear-exercising-outdoors_1_1.webp",
+        "bg_image": "shopify://shop_images/Black_bg.png",
+        "bg_color": "#3a3a3a",
+        "text_color": "#ffffff"
+      }
+    },
+    "pharmacist_commitment_WtaRpy": {
+      "type": "pharmacist-commitment",
+      "name": "Pharmacist Commitment",
+      "settings": {
+        "pharmacist_image": "shopify://shop_images/pharmist-work.jpg",
+        "heading": "Our pharmacist commitment",
+        "description": "At Élan, every prescription is more than a process; it's a promise. That's why we operate under the UK's Responsible Pharmacist framework, meaning a designated UK-registered pharmacist is always accountable for the safe and effective running of our services.",
+        "quote_text": "This ensures that every treatment is reviewed and approved by a qualified professional, so you can feel confident knowing your care is overseen with the highest level of responsibility and compliance.",
+        "left_bg_color": "#ffffff",
+        "right_bg_color": "#e6f4f3",
+        "right_bg_image": "shopify://shop_images/Mask_group_626a2505-00b6-4e66-9d4c-76c0a5214e85.png"
+      }
+    },
+    "image_with_text_mpEhD7": {
+      "type": "image-with-text",
+      "blocks": {
+        "button_cXrEAm": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "Explore treatments",
+            "link": "shopify://collections",
+            "open_in_new_tab": false,
+            "style_class": "button",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "button_cXrEAm"
+      ],
+      "name": "Hero with app blocks",
+      "settings": {
+        "image": "shopify://shop_images/Rectangle_34624756_1.png",
+        "image_alt": "Hero image",
+        "image_position": "right",
+        "kicker": "",
+        "heading": "Ready to choose the care that's right for you?",
+        "subheading": "Take the first step with trusted, clinically-proven care designed around you.",
+        "footnote": "*Prescribed only when safe and clinically appropriate.",
+        "button_label": "Start your consultation",
+        "button_link": "",
+        "button_bg": "#173d33",
+        "button_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_JnLbiz",
+    "section_qgfPMe",
+    "more_cards_drUGDb",
+    "promise_hero_6QcKDf",
+    "pharmacist_commitment_WtaRpy",
+    "image_with_text_mpEhD7"
+  ]
+}

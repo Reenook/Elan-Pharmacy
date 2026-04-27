@@ -1,0 +1,97 @@
+<section class="accordion-section" style="padding:40px 0;">
+  <div class="accordion-inner" style="max-width:88.9%;margin:0 auto;width:100%;">
+
+    {% if section.settings.heading != blank %}
+      <h2 class="accordion-heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% for block in section.blocks %}
+      {% render block %}
+    {% endfor %}
+
+  </div>
+</section>
+
+<style>
+.accordion-item {
+  border-bottom: 1px solid #ddd;
+  padding: 1rem 0;
+}
+.accordion-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-family: "Quincy CF", serif;
+  font-size: 28px;
+  line-height: 38px;
+  color: #333;
+}
+.accordion-question::-webkit-details-marker { display: none; }
+.accordion-answer {
+  margin-top: 0.8rem;
+  color: #333;
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  line-height: 1.6;
+  animation: slideDown 0.3s ease;
+}
+@keyframes slideDown {
+  from {opacity: 0; transform: translateY(-5px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+.accordion-item[open] .accordion-icon {
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+}
+.accordion-icon {
+  flex-shrink: 0;
+  width: 31.667px;
+  height: 31.667px;
+  stroke-width: 1.4px;
+  stroke: #333;
+  transition: transform 0.3s ease;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const accordions = document.querySelectorAll(".accordion-item");
+  accordions.forEach((acc) => {
+    acc.addEventListener("toggle", () => {
+      if (acc.open) {
+        accordions.forEach((other) => {
+          if (other !== acc && other.open) {
+            other.open = false;
+          }
+        });
+      }
+    }); 
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Custom Accordion",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Frequently Asked Questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "custom-accordion-block",
+      "name": "Accordion Item"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Accordion Block Section"
+    }
+  ]
+}
+{% endschema %}

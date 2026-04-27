@@ -1,0 +1,134 @@
+<div class="delivery-card">
+  <h3 class="card-title">{{ block.settings.section_title }}</h3>
+  
+  <div class="delivery-info">
+    <div class="order-id">
+      <span class="label">Order #</span>
+      <span class="value">ORD-2847</span>
+      <span class="status-badge">in transit</span>
+    </div>
+    <p class="status-text">Your order is on its way</p>
+  </div>
+
+  <div class="progress-container">
+    <div class="progress-bar" style="background-color: {{ block.settings.progress_color }}; width: 65%;"></div>
+  </div>
+
+  <div class="delivery-timeline">
+    <div class="timeline-item">
+      <span class="timeline-label">Estimated delivery</span>
+      <span class="timeline-value">Nov 2, 2025</span>
+    </div>
+    <div class="timeline-item">
+      <span class="timeline-label">Courier</span>
+      <span class="timeline-value">Express Delivery Co.</span>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .delivery-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+  }
+
+  .delivery-info {
+    margin-bottom: 16px;
+  }
+
+  .order-id {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .order-id .label {
+    font-size: 12px;
+    color: #999;
+  }
+
+  .order-id .value {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  .status-badge {
+    font-size: 11px;
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: auto;
+  }
+
+  .status-text {
+    font-size: 13px;
+    color: #666;
+  }
+
+  .progress-container {
+    margin: 16px 0;
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    transition: width 0.3s ease;
+  }
+
+  .delivery-timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .timeline-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .timeline-label {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 4px;
+  }
+
+  .timeline-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Delivery Status",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Delivery status"
+    },
+    {
+      "type": "color",
+      "id": "progress_color",
+      "label": "Progress Bar Color",
+      "default": "#2d2d2d"
+    }
+  ]
+}
+{% endschema %}

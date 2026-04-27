@@ -1,0 +1,585 @@
+<section class="consultation-form-wrapper color-{{ block.settings.color_scheme }}">
+<div class="image-side">
+    {{ block.settings.image_with_text_image | image_url: width: 2400, height: 2400| image_tag }}
+  <div class="consultation-form-inner">
+<form id="consultation_form" class="consultation-form" enctype="multipart/form-data" novalidate>
+  <div class="form-grid">
+    <!-- STEP 1: Basics -->
+    <div class="form-field">
+      <label class="field-note">
+        Are you a male or female? If you are transgender or non-binary, please enter the sex you were assigned at birth.
+      </label>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="gender" value="Male" required>
+          <span>Male</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="gender" value="Female">
+          <span>Female</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Are you taking finasteride or dutasteride for any other medical conditions?
+      </label>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="taking_5ar_inhibitor" value="Yes" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="taking_5ar_inhibitor" value="No">
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-field form-wide">
+      <label class="field-note" style="font-size: 1.2rem; font-weight: 600; color: #002e5d; margin-bottom: 15px;">
+        Please select the hair loss pattern that most resembles your hair:
+      </label>
+      <div class="visual-grid">
+        <label class="visual-option">
+          <input type="radio" name="hair_pattern" value="Temples & Crown" required>
+          <div class="visual-card">
+            <img src="https://placehold.co/150x180/e0f7fa/002e5d?text=Temples+%26+Crown" alt="Temples & Crown">
+            <span class="visual-label">Temples & Crown</span>
+          </div>
+        </label>
+        <label class="visual-option">
+          <input type="radio" name="hair_pattern" value="Temples">
+          <div class="visual-card">
+            <img src="https://placehold.co/150x180/e0f7fa/002e5d?text=Temples" alt="Temples">
+            <span class="visual-label">Temples</span>
+          </div>
+        </label>
+        <label class="visual-option">
+          <input type="radio" name="hair_pattern" value="Moderate Loss">
+          <div class="visual-card">
+            <img src="https://placehold.co/150x180/e0f7fa/002e5d?text=Moderate" alt="Moderate Loss">
+            <span class="visual-label">Moderate Loss</span>
+          </div>
+        </label>
+        <label class="visual-option">
+          <input type="radio" name="hair_pattern" value="Extensive Loss">
+          <div class="visual-card">
+            <img src="https://placehold.co/150x180/e0f7fa/002e5d?text=Extensive" alt="Extensive Loss">
+            <span class="visual-label">Extensive Loss</span>
+          </div>
+        </label>
+        <label class="visual-option">
+          <input type="radio" name="hair_pattern" value="Patchy">
+          <div class="visual-card">
+            <img src="https://placehold.co/150x180/e0f7fa/002e5d?text=Patchy" alt="Patchy">
+            <span class="visual-label">Patchy</span>
+          </div>
+        </label>
+        <label class="visual-option">
+          <input type="radio" name="hair_pattern" value="Bald">
+          <div class="visual-card">
+            <img src="https://placehold.co/150x180/e0f7fa/002e5d?text=Bald" alt="Bald">
+            <span class="visual-label">Bald</span>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Has your hair loss been sudden (within the last six months), unexplained or patchy?
+      </label>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="sudden_loss" value="Yes" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="sudden_loss" value="No">
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- STEP 2: Medical History -->
+    <div class="form-field">
+      <label class="field-note">
+        Are you suffering from any scalp conditions? These include but are not limited to:
+      </label>
+      <ul>
+        <li>Fungal infection</li>
+        <li>Redness</li>
+        <li>Inflammation</li>
+        <li>Rapid hair loss</li>
+      </ul>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="scalp_conditions" value="Yes" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="scalp_conditions" value="No">
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Have you been diagnosed with or are you undergoing investigation/treatment for any of the following? If yes, please give details:
+      </label>
+      <ul>
+        <li>Breast cancer, testicular cancer, prostate cancer</li>
+        <li>Another prostate condition</li>
+        <li>Rheumatoid arthritis or systemic lupus</li>
+        <li>Rapid unexplained weight loss</li>
+      </ul>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="serious_conditions" value="Yes" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="serious_conditions" value="No">
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Are you taking any medication which suppresses the immune system? (e.g. methotrexate)
+      </label>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="immunosuppressants" value="Yes" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="immunosuppressants" value="No">
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Are you allergic to any of the following:
+      </label>
+      <ul>
+        <li>Minoxidil</li>
+        <li>Finasteride</li>
+        <li>Azelaic acid</li>
+        <li>Propylene Glycol</li>
+        <li>Purified water</li>
+      </ul>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="allergies" value="Yes" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="allergies" value="No">
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- STEP 3: Medication Awareness -->
+    <div class="form-field">
+      <label class="field-note">
+        Have you experienced an unwanted reaction to any hair medication?
+      </label>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="sideaffects" value="Yes" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="sideaffects" value="No">
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Are you aware that DrHair Finasteride Minoxidil formula (60ml) can cause possible side effects?
+      </label>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="aware_sideeffects" value="Yes" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="aware_sideeffects" value="No">
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="field-note">
+        Are you aware that you should stop taking DrHair Finasteride Minoxidil formula (60ml) if you do not see improvements after 6-9 months?
+      </label>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="aware_duration" value="Yes" required>
+          <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="aware_duration" value="No">
+          <span>No</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- STEP 4: Confirmations -->
+    <div class="form-field form-wide">
+      <label class="field-note">Please confirm the following:</label>
+      <ul>
+        <li>I have the capacity to make decisions about my own care and my responses are accurate to the best of my knowledge. I understand this is a non-emergency online service.</li>
+        <li>I am male and between 18 and 65 years of age.</li>
+        <li>I am purchasing DrHair Finasteride Minoxidil Formula (60ml) for my personal use and I understand this medication is currently unlicensed.</li>
+        <li>I agree to stop using this medication and contact my GP if I experience side effects including but not limited to depression, sexual dysfunction, lumps, pain, or growth in my chest tissue, symptoms of light-headedness or dizziness, or any issues with urination.</li>
+        <li>MHRA advice states that finasteride may cause sexual dysfunction (including decreased libido and erectile dysfunction) and psychiatric side effects that may persist after discontinuation of treatment</li>
+      </ul>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="confirm1" value="Yes" required> <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="confirm1" value="No"> <span>No</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-field form-wide">
+      <label class="field-note">Please confirm the following:</label>
+      <ul>
+        <li>Finasteride should not be used if my partner is or could be pregnant, or if we are planning a pregnancy in the next 12 weeks. Pregnant or breastfeeding women should not be exposed to this product.</li>
+        <li>I agree to read the frequently asked questions on the website and the Patient Information Leaflet (where available).</li>
+        <li>The pharmacist may access and store relevant information from my NHS summary care record if needed to prescribe safely</li>
+        <li>I will inform DrHair of any changes to my medical history. I agree that they may re-assess my suitability for treatment if necessary.</li>
+        <li>I consent for my information to be shared with my registered GP and for DrHair to contact me directly should they require any further information. I will inform my GP of any medication prescribed by DrHair.</li>
+        <li>I understand the doctor will use the information I have given to prescribe safely for me.</li>
+      </ul>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="confirm2" value="Yes" required> <span>Yes</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="confirm2" value="No"> <span>No</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- STEP 5: Review & Submit -->
+    <div class="form-field form-wide">
+      <label style="font-weight:600; font-size:0.95rem;">
+        <input type="checkbox" name="confirm_accuracy" required> I confirm the information I have provided is accurate.
+      </label>
+      <label style="font-weight:600; font-size:0.95rem;">
+        <input type="checkbox" name="agree_treatment" required> I consent to my data being used for clinical assessment.
+      </label>
+    </div>
+
+    <div class="form-field">
+      <label class="field-note" style="display:block; margin-bottom:6px;">Preferred contact method *</label>
+      <label class="radio-option" style="display:inline-flex; margin-right:12px;">
+        <input type="radio" name="contact_method" value="Email" required> <span style="margin-left:6px;">Email</span>
+      </label>
+      <label class="radio-option" style="display:inline-flex;">
+        <input type="radio" name="contact_method" value="Phone"> <span style="margin-left:6px;">Phone</span>
+      </label>
+    </div>
+
+    <div class="form-field">
+      <label class="field-note" style="display:block; margin-bottom:6px;">How did you hear about us?</label>
+      <select name="referral_source" required>
+        <option value="">Select</option>
+        <option>Google / Search</option>
+        <option>Social media</option>
+        <option>Friend / Family</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn-submit">Add to Cart</button>
+
+  </div>
+  <p id="form-status" style="margin-top:12px;font-size:0.9rem;color:#333;"></p>
+</form>
+  </div>
+</div>
+</section>
+
+
+<!-- ===========================
+     SCRIPTS: File upload, multistep logic, submit
+     =========================== -->
+<script>
+
+  // ---- Populate review summary on final step ----
+  function populateSummary() {
+    const q = sel => (form.querySelector(sel) ? form.querySelector(sel).value : '—');
+
+    const gender = form.querySelector('input[name="gender"]:checked') ? form.querySelector('input[name="gender"]:checked').value : '—';
+    const fin = form.querySelector('input[name="taking_5ar_inhibitor"]:checked') ? form.querySelector('input[name="taking_5ar_inhibitor"]:checked').value : '—';
+    const pattern = form.querySelector('input[name="hair_pattern"]:checked') ? form.querySelector('input[name="hair_pattern"]:checked').value : '—';
+    const sudden = form.querySelector('input[name="sudden_loss"]:checked') ? form.querySelector('input[name="sudden_loss"]:checked').value : '—';
+
+    document.getElementById('summary-gender').textContent = gender;
+    document.getElementById('summary-fin').textContent = fin;
+    document.getElementById('summary-pattern').textContent = pattern;
+    document.getElementById('summary-sudden').textContent = sudden;
+  }
+
+
+  // ---- Submit form via Shopify App Proxy ----
+  const statusMsg = document.getElementById('form-status');
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+
+    // Final validation of final step
+    if (!validateStep(currentStepIndex)) return;
+
+    statusMsg.textContent = 'Sending...';
+
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch('/apps/send-consultation', {
+        method: 'POST',
+        body: formData
+      });
+
+      if (response.ok) {
+        statusMsg.textContent = '✅ Request sent successfully!';
+        // redirect to thank you
+        setTimeout(() => window.location.href = '/pages/thank-you', 900);
+      } else {
+        // attempt to read error message if provided
+        let text = '';
+        try { text = await response.text(); } catch(e){}
+        statusMsg.textContent = '❌ Something went wrong. Please try again.';
+        console.error('Submit error', response.status, text);
+      }
+    } catch (err) {
+      console.error(err);
+      statusMsg.textContent = '⚠️ Connection error. Please try again.';
+    }
+  });
+
+});
+</script>
+
+
+
+<style>
+.consultation-form-inner{
+  padding:10px;
+  height:80vh;
+  overflow-y:auto;
+}
+  .image-side{
+    display:flex;
+    flex-direction:row;
+    gap:20px;
+    overflow:hidden;
+    height:80vh;
+  }
+
+  /* Style for the image itself - it's the first child in HTML */
+.image-side > img {
+  width: 50%; /* Image takes up 40% of the container width */
+  height: 100%; /* Image covers the full height */
+  object-fit: cover; /* Ensures the image covers the area without distortion */
+  border-radius:12px;
+}
+
+ 
+  /* Grid container for the images */
+.visual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); /* Responsive grid */
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Hide the actual radio button circle */
+.visual-option input[type="radio"] {
+  display: none; 
+  /* Or use opacity: 0; position: absolute; if you have accessibility plugins */
+}
+
+/* The card styling */
+.visual-card {
+  border: 1px solid #eaeaea;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 5px;
+  height: 100%;
+}
+
+/* Image styling inside card */
+.visual-card img {
+  width: 100%;
+  max-width: 100px; /* Adjust based on your image size */
+  height: auto;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+/* Text styling */
+.visual-label {
+  font-size: 0.85rem;
+  color: #666;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* HOVER STATE */
+.visual-card:hover {
+  border-color: #bbb;
+  background-color: #f9f9f9;
+}
+
+/* ✅ SELECTED STATE - This creates the blue border effect */
+.visual-option input[type="radio"]:checked + .visual-card {
+  border: 2px solid #005a9c; /* Dark blue border */
+  background-color: #f0f8ff; /* Very light blue background */
+  box-shadow: 0 2px 5px rgba(0, 90, 156, 0.2);
+}
+
+.visual-option input[type="radio"]:checked + .visual-card .visual-label {
+  color: #005a9c;
+  font-weight: 600;
+}
+
+  .radio-group {
+  display: flex;
+  flex-direction:row;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  padding:10px;
+  background-color:#F5F5F5;
+  border:1px solid #EEEEEE;
+  border-radius:8px;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #333;
+  cursor: pointer;
+}
+
+.radio-option:hover{
+   border-color: #bbb;
+  background-color: #f9f9f9;
+}
+
+.radio-option input[type="radio"] {
+  width: 16px;
+  height: 16px;
+}
+
+
+
+.consultation-form-wrapper {
+  
+  display:flex;
+  flex-direction:column;
+  max-width:100%;
+  width:100%;
+  margin: 0 auto;
+  padding:10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.form-grid {
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  gap: 20px;
+}
+.form-field { display: flex; flex-direction: column; }
+.form-field.form-wide { grid-column: 1 / 3; }
+.form-field label { font-size: 0.9rem; margin-bottom: 6px; color: #333; }
+.form-field input, .form-field select, .form-field textarea {
+  padding: 12px; border: 1px solid #ccc; border-radius: 6px;
+  font-size: 0.95rem; transition: border 0.2s ease;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+  border-color: #5c8b5f; outline: none;
+}
+.attach-note {
+  font-size: .8rem; color: #666; line-height: 1.4;
+  background: #f9fff8; border: 1px solid #d0e7d3;
+  border-radius: 6px; padding: 10px 12px;
+}
+.drop-area { border: 2px dashed #d5d5d5; border-radius: 12px; padding: 40px 20px; text-align: center; cursor: pointer; transition: all 0.25s ease; background-color: #fafafa; }
+.drop-area:hover, .drop-area.dragover { border-color: #123b2a; background-color: #f6fdf8; }
+.upload-content { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.upload-icon { width: 38px; height: 38px; margin-bottom: 10px; opacity: 0.9; }
+.upload-text { font-size: 1rem; font-weight: 500; color: #222; }
+.file-hint { font-size: 0.8rem; color: #888; margin-top: 6px; }
+.file-preview { border: 1px dashed #d0d0d0; border-radius: 12px; padding: 25px 20px; text-align: center; background-color: #f9fff8; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+.file-icon-wrapper { width: 40px; height: 50px; border: 2px solid #1d5c3b; border-radius: 6px; position: relative; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; }
+.file-type-label { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); background-color: #1d5c3b; color: #fff; font-size: 0.7rem; padding: 2px 4px; border-radius: 3px; font-weight: 600; }
+.file-name { font-weight: 600; font-size: 1rem; color: #1a3b29; margin-bottom: 4px; text-align: center; }
+.hidden { display: none !important; }
+.remove-file { position: absolute; top: 10px; right: 10px; background: #e74c3c; color: #fff; border: none; border-radius: 50%; width: 24px; height: 24px; line-height: 24px; text-align: center; font-size: 14px; cursor: pointer; transition: all 0.2s ease; }
+.remove-file:hover { background: #c0392b; }
+.btn-submit { grid-column: 1 / 3; padding: 14px 20px; background-color: #193231; color:#DAFF9D; border: none; border-radius: 12px; cursor: pointer; font-size: 1rem; margin-top: 20px; width: 100%; font-family:"Poppins" }
+.btn-submit:hover { background-color: #fff;  border:2px solid; color:#333333;}
+
+/* ===== Minimal multistep CSS (only step-specific styling) ===== */
+.form-step { display: none; }
+.form-step[style*="display: block"], .form-step[style*="display:block"] { /* no-op but keeps consistency */ }
+.next-btn,
+.back-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.next-btn {
+  background: #193231;
+  color: #DAFF9D;
+}
+.back-btn {
+  background: #efefef;
+  color: #333;
+}
+@media (max-width: 700px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-field.form-wide { grid-column: 1 / 2; }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Consultation Form Block",
+  "settings": [
+    
+    { "type": "image_picker", "id": "image_with_text_image","label": "Image" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color Scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding", "label": "Section Padding", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 40 }
+  ],
+  "presets": [{ "name": "Consultation Form" }]
+}
+{% endschema %}

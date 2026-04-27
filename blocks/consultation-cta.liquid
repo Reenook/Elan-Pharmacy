@@ -1,0 +1,59 @@
+{% comment %}
+  Consultation CTA section
+{% endcomment %}
+
+<div class="consultation-cta">
+  <div class="cta-content">
+    <h2 class="cta-title">Need a top-up or a new consultation?</h2>
+    <div class="cta-buttons">
+      <button class="btn btn-primary">Book a consultation</button>
+      <button class="btn btn-secondary">Shop treatments</button>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .consultation-cta {
+    background-color: #e8f5e9;
+    border-radius: 8px;
+    padding: 48px 24px;
+    text-align: center;
+    border: 1px solid #c8e6c9;
+  }
+
+  .cta-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .cta-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  @media (max-width: 768px) {
+    .cta-buttons {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .btn {
+      width: 100%;
+    }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "consultation cta"
+}
+{% endschema %}

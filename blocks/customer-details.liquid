@@ -1,0 +1,96 @@
+{% comment %}
+  Customer details section showing contact info and preferences
+{% endcomment %}
+
+<div class="customer-details card-container">
+  <div class="details-header">
+    <h2 class="section-title">Your details</h2>
+    <button class="edit-profile-btn">Edit profile</button>
+  </div>
+
+  <div class="details-grid">
+    <div class="detail-item">
+      <span class="detail-label">Contact details</span>
+      <span class="detail-value">+1123457 14545</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Address</span>
+      <span class="detail-value">Street 14 - B, LA, UK, London</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Preferred pharmacy communication</span>
+      <span class="detail-value">Email</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Last updated</span>
+      <span class="detail-value">12:12 am | 10 Oct 2025</span>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .customer-details {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    border: 1px solid #e5e5e5;
+  }
+
+  .details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .edit-profile-btn {
+    padding: 8px 16px;
+    background-color: transparent;
+    color: #1a1a1a;
+    border: 1px solid #1a1a1a;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .edit-profile-btn:hover {
+    background-color: #f5f5f5;
+  }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .detail-label {
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+  }
+
+  .detail-value {
+    font-size: 14px;
+    color: #1a1a1a;
+    font-weight: 500;
+  }
+
+  @media (max-width: 1024px) {
+    .details-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "customer details"
+}
+{% endschema %}

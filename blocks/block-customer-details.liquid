@@ -1,0 +1,105 @@
+<div class="details-container">
+  <div class="details-header">
+    <h3 class="card-title">{{ block.settings.section_title }}</h3>
+    <button class="btn btn-outline">Edit profile</button>
+  </div>
+
+  <div class="details-grid">
+    <div class="detail-item">
+      <span class="detail-label">Contact details</span>
+      <span class="detail-value">+1 123 457 14545</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Address</span>
+      <span class="detail-value">Street 14 - B, LA, UK, London</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Preferred pharmacy communication</span>
+      <span class="detail-value">Email</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Last updated</span>
+      <span class="detail-value">12:12 am | 10 Oct 2025</span>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .details-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+  }
+
+  .details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+  }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .detail-label {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 4px;
+  }
+
+  .detail-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1a1a1a;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .btn-outline {
+    background-color: white;
+    color: #1a1a1a;
+    border: 1px solid #1a1a1a;
+  }
+
+  @media (max-width: 768px) {
+    .details-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Customer Details",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Your details"
+    }
+  ]
+}
+{% endschema %}

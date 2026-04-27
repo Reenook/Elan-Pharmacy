@@ -1,0 +1,761 @@
+{{ 'dashboard.css' | asset_url | stylesheet_tag }}
+
+{% assign active_orders_count = 0 %}
+{% assign previous_orders_count = 0 %}
+
+{% for order in customer.orders %}
+
+  {% comment %} 
+    Check for Previous criteria FIRST. 
+    If it is Cancelled OR Fulfilled, it is a Previous order.
+  {% endcomment %}
+  {% if order.cancelled == true or order.fulfillment_status == 'fulfilled' %}
+    {% assign previous_orders_count = previous_orders_count | plus: 1 %}
+
+  {% comment %} 
+    If it wasn't caught above, we check if it is Active.
+    We check the financial status here to ensure we don't count voided/refunded orders as active.
+  {% endcomment %}
+  {% elsif order.financial_status == 'paid' or order.financial_status == 'partially_paid' or order.financial_status == 'pending' %}
+    {% assign active_orders_count = active_orders_count | plus: 1 %}
+    
+  {% endif %}
+
+{% endfor %}
+
+
+{% if customer or request.design_mode%}
+  <section class="dashboard-with-sidebar">
+  <div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar-wrapper">
+      <div class="sidebar-container">
+        <div class="sidebar-header">
+          {% if section.settings.image_with_text_image != blank %}
+            <div class="sidebar-logo">
+              {{ section.settings.image_with_text_image | image_url: width: 118 | image_tag: loading: 'lazy' }}
+            </div>
+          {% else %}
+            <h2 class="brand-name">{{ section.settings.brand_name }}</h2>
+          {% endif %}
+          {% if section.settings.show_tagline %}
+            <p class="brand-tagline">{{ section.settings.brand_tagline }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Sidebar Navigation -->
+      <nav class="sidebar-nav">
+  {% for block in section.blocks %}
+    {% if block.type == 'nav_item' %}
+      <a 
+        href="{{ block.settings.link | default: '/pages/dashboard' }}"
+        class="nav-item"
+        data-tab="{{ block.settings.label | handle }}"
+      >
+
+        {% if block.settings.image_with_text_image != blank %}
+          <span class="nav-icon">
+          {{ block.settings.image_with_text_image | image_url: width:24  | image_tag: loading: 'lazy' }}
+          </span>
+        {% endif %}
+        <span class="nav-label">{{ block.settings.label }}</span>
+      </a>
+    {% endif %}
+  {% endfor %}
+</nav>
+
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <main class="dashboard-main">
+       <div class="dashboard-header">
+      <p class="dashboard-header-title" id="dashboard-title">Dashboard</p>
+      {% if shop.customer_accounts_enabled %}
+         <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="profile-icon-link" title="{% if customer %}My Account{% else %}Log In{% endif %}">
+      <span class="svg-wrapper" aria-hidden="true">
+        {{- 'icon-account.svg' | inline_asset_content -}}
+      </span>
+      {% unless customer %}
+      {% endunless %}
+    </a>
+  {% endif %}
+    </div>
+
+      <!-- Dashboard Tab -->
+      <div class="tab-content" id="dashboard-tab">
+       <div class="">
+      <div class="dashboard-container">
+        <div class="welcome-section">
+          <p class="welcome-title">Welcome Back, <span style="font-weight:600;">{{ customer.default_address.first_name | default: 'Valued Customer' }}!</span> 👋</p>
+          <p class="welcome-subtitle">Here's a snapshot of your wellness journey with Elan.</p>
+        </div>
+
+        <div class="dashboard-grid">
+              <div class="dashboard-column left-column">
+            {% for block in section.blocks %}
+              {% if block.type == 'orders' %}
+                <div class="dashboard-block order-block">
+                  <h3 class="block-title">{{ block.settings.section_title }}</h3>
+                  <p class="block-description">{{ block.settings.section_description }}</p>
+                  <div class="block-content">
+                    <div class="orders-grid">
+                      <div class="box-1">
+                      <div class="something">
+                          <p class="box-title">Active Orders</p>
+                        <img class="rando-img2" src="https://cdn.shopify.com/s/files/1/0921/4761/4023/files/Icon.svg?v=1765280429" alt="shopping-cart" width="20" height="20">
+                      </div>
+                      <p class="card-count">{{ active_orders_count }}</p>
+                      </div>
+                      <div class="box-2">
+                        <div class="something">
+                          <p class="box-title">Previous orders</p>
+                        <img class="rando-img2" src="https://cdn.shopify.com/s/files/1/0921/4761/4023/files/Icon_1.svg?v=1765280448" alt="shopping-cart" width="20" height="20">
+                        </div>
+                        <p class="card-count">{{ previous_orders_count }}</p>
+                      </div>
+                    </div>
+                    <div class="rando-box-3">
+                          <div class="box-3">
+                            <p class="box-title">Explore more treatements</p>
+                               <a href="{{ routes.collections_url }}">
+                                <img class="rando-img" src="https://cdn.shopify.com/s/files/1/0921/4761/4023/files/shopping-cart.svg?v=1765279707" alt="shopping-cart" width="20" height="20">
+                               </a>
+                            </div>
+                    </div>
+                    <a href="{{ routes.account_url }}" class="button">{{ block.settings.button_text }}</a>
+                  </div>
+                </div>
+              {% elsif block.type == 'delivery' %}
+                {% assign latest_order = customer.last_order %}
+                <div class="dashboard-block delivery-block">
+      {% for order in customer.orders limit: 1%}
+        {% assign order_status_handle = 'on-its-way' %}
+  {% if order.fulfillment_status == 'fulfilled' %}
+    {% assign order_status_handle = 'delivered' %}
+  {% elsif order.cancelled_at %}
+    {% assign order_status_handle = 'cancelled' %}
+  {% endif %}               
+<div class="something" data-status={{ order_status_handle }}>
+    <h3 class="block-title">
+    {{ block.settings.section_title }}
+  </h3>
+  
+   <span class="order-status {% if order.fulfillment_status == 'fulfilled' %}delivered{% elsif order.cancelled_at %}cancelled{% else %}on-way{% endif %}">
+              {% if order.fulfillment_status == 'fulfilled' %}
+                Delivered
+              {% elsif order.cancelled_at %}
+                Cancelled
+              {% else %}
+                On its way
+              {% endif %}
+            </span>
+</div>
+{% endfor %}
+ <div class="block-content">
+
+  {% if latest_order %}
+
+    {% assign fulfillment = latest_order.fulfillments.first %}
+    {% assign shipment = fulfillment.shipment_status | default: latest_order.fulfillment_status %}
+
+    <p>
+      Order: {{ latest_order.name }}
+    </p>
+
+    {% assign progress = 20 %}
+    {% case shipment %}
+      {% when 'unfulfilled' %}        {% assign progress = 60 %}
+      {% when 'fulfilled' %}          {% assign progress = 100 %}
+    {% endcase %}
+
+  {% assign progress = progress | plus: 0 %}
+<div class="delivery-progress-bar">
+  <div class="delivery-progress-fill" style="width: {{ progress }}%;"></div>
+</div>
+
+
+    <p class="delivery-progress-label">{{ progress }}% complete</p>
+
+    <a href="{{ routes.account_url }}" class="button-link">View Order Details</a>
+
+  {% else %}
+    <p>No recent orders are currently being shipped.</p>
+  {% endif %}
+
+</div>
+
+
+</div>    
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          <div class="dashboard-column right-column">
+            {% for block in section.blocks %}
+              {% if block.type == 'treatments' %}
+                <div class="dashboard-block treatment-block">
+  <h3 class="block-title">{{ block.settings.section_title }}</h3>
+  <p class="block-description">{{ block.settings.section_description }}</p>
+  
+  <div class="block-content">
+    {% assign collections_shown = '' %}
+    <ul class="treatment-list">
+      {% for order in customer.orders %}
+        {% for line_item in order.line_items %}
+          {% for collection in line_item.product.collections %}
+            {% unless collections_shown contains collection.handle %}
+              <li class="treatment-item">
+                <a href="{{ collection.url }}" class="treatment-link">
+                  {{ collection.title }}
+                </a>
+              </li>
+              {% assign collections_shown = collections_shown | append: collection.handle | append: ',' %}
+            {% endunless %}
+          {% endfor %}
+        {% endfor %}
+      {% endfor %}
+    </ul>
+
+    {% if collections_shown == '' %}
+      <p>No treatments found yet. Browse our <a href="{{ routes.collections_url }}">collections</a> to get started.</p>
+    {% endif %}
+  </div>
+</div>
+
+                
+              {% elsif block.type == 'pharmacist' %}
+                <div class="dashboard-block support-block">
+                  <h3 class="block-title">{{ block.settings.section_title }}</h3>
+                  <p class="block-description">{{ block.settings.section_description }}</p>
+                  <a href="{{ block.settings.button_link }}" class="button">{{ block.settings.button_text }}</a>
+                </div>
+                    <div class="details-section">
+          {% for block in section.blocks %}
+            {% if block.type == 'customer_details' %}
+              <div class="dashboard-block details-block">
+                <div class="spacer">
+                  <h3 class="block-title">{{ block.settings.section_title }}</h3>
+                  <a href="{{ routes.account_profile_url }}" class=" button button-secondary">Edit profile</a>
+                </div>
+                <div class="block-content">
+                  <p>Contact Details: {{ customer.default_address.phone}}</p>
+                  <p>Address:{{ customer.default_address | format_address }}</p>
+                  <p>Email: {{ customer.email }}</p>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+
+        <div class="cta-section">
+          {% for block in section.blocks %}
+            {% if block.type == 'consultation_cta' %}
+              <div class="cta-block">
+                <h2 class="cta-title">{{ block.settings.section_title }}</h2>
+                <div class="cta-buttons">
+                  <a href="{{ block.settings.primary_button_link }}" class="button button">{{ block.settings.primary_button_text }}</a>
+                  <a href="{{ block.settings.secondary_button_link }}" class="button button--secondary">{{ block.settings.secondary_button_text }}</a>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+      </div>
+
+      <!-- Account Tab -->
+      <div class="tab-content hidden" id="account-tab">
+        <div class="customer-account-container">
+
+    <div class="account-stuff">
+          <div class="account-header">
+          <p class="headings">{{ customer.default_address.name | default: "User Name" }}</p>
+          <a href="{{ routes.account_url }}" class="edit-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M3 17h4l10-10-4-4-10 10v4z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+        </div>
+        <div class="contact-info">
+          <div class="info-group">
+            <label>Email</label>
+            <p>{{ customer.email | default: "email" }}</p>
+          </div>
+          <div class="info-group">
+            <label>Phone number</label>
+            <p>{{ customer.default_address.phone | default: "phone number" }}</p>
+          </div>
+        </div>
+    </div>
+
+        <div class="addresses-section">
+          <div class="addresses-header">
+            <p class="headings">Address</p>
+            <a href="{{ routes.account_addresses_url }}" class="add-address-btn">Add address</a>
+          </div>
+
+          <div class="addresses-container">
+            {% if customer.default_address %}
+              <div class="address-card">
+                <div class="address-label">Default address</div>
+                <a href="{{ routes.account_addresses_url }}" class="edit-icon">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M3 17h4l10-10-4-4-10 10v4z" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                </a>
+                <div class="address-content">
+                  <p>{{ customer.default_address | format_address | replace: '<br>', ', '  }}</p>
+                </div>
+              </div>
+            {% endif %}
+
+            {% if customer.addresses.size > 0 %}
+              <div class="address-card">
+                <div class="address-label">Current address</div>
+                <a href="{{ routes.account_addresses_url }}" class="edit-icon">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M3 17h4l10-10-4-4-10 10v4z" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                </a>
+                <div class="address-content">
+                  <p>{{ customer.addresses.last | format_address | replace: '<br>', ', '}}</p>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <p class="headings settings-heading">Settings</p>
+          <div class="logout-container">
+            <div class="logout-text">
+              <p>Sign out everywhere</p>
+              <p style="color:#333333;">If you've lost a device or have security concerns, log out everywhere to ensure the security of your account.</p>
+            </div>
+            <div class="logout-note">
+              <p>You'll also be signed out on this device.</p>
+              <form method="post" action="{{ routes.account_logout_url }}">
+                <a href="{{ routes.account_logout_url }}" class="logout-btn">Sign out of everywhere</a>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- End customer-account-container -->
+      </div>
+
+      <!-- Orders Tab -->
+      <div class="tab-content hidden" id="orders-tab">
+        <div class="order-section">
+  <div class="order-header">
+    <div class="view-toggle">
+      <button class="view-btn active" data-view="grid">Grid view</button>
+      <button class="view-btn" data-view="list">List view</button>
+    </div>
+    <select class="status-filter">
+      <option value="">Select status</option>
+      <option value="on-its-way">On its way</option>
+      <option value="delivered">Delivered</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+  </div>
+
+  <div class="orders-tabs-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));">
+    {% if customer and customer.orders %}
+    <div class="header-row list-mode">
+    <span>Items</span>
+    <span>Order No</span>
+    <span>Status</span>
+    <span>Order date</span>
+    <span>Amount</span>
+    <span>Payment due</span>
+    <span>Actions</span>
+</div>
+      {% for order in customer.orders limit: 12 %}
+        {% assign order_status_handle = 'on-its-way' %}
+  {% if order.fulfillment_status == 'fulfilled' %}
+    {% assign order_status_handle = 'delivered' %}
+  {% elsif order.cancelled_at %}
+    {% assign order_status_handle = 'cancelled' %}
+  {% endif %}
+        <div class="order-card" data-status="{{ order_status_handle }}">
+          <div class="order-header-info">
+            <h3 class="order-number">Order {{ order.order_number }}</h3>
+            <span class="order-status {% if order.fulfillment_status == 'fulfilled' %}delivered{% elsif order.cancelled_at %}cancelled{% else %}on-way{% endif %}">
+              {% if order.fulfillment_status == 'fulfilled' %}
+                Delivered
+              {% elsif order.cancelled_at %}
+                Cancelled
+              {% else %}
+                On its way
+              {% endif %}
+            </span>
+          </div>
+          <p class="order-date">Placed on {{ order.created_at | date: "%b %d, %Y" }}</p>  
+          <div class="order-image-top">
+    {% for line_item in order.line_items limit: 1 %}
+      {% if line_item.image %}
+        <img 
+          src="{{ line_item.image | image_url: width: 600, height: 600 }}" 
+          width="600"
+          height="600"
+          alt="{{ line_item.title }}" 
+          class="ordered-product-image"
+        >
+      {% else %}
+        <img 
+          src="{{ line_item.product.featured_image | image_url: width: 600, height: 600 }}"
+          width="600"
+          height="600" 
+          alt="{{ line_item.title }}" 
+          class="ordered-product-image"
+        >
+      {% endif %}
+    {% endfor %}
+  </div>          
+          <div class="order-total">
+           <div class="order-label-spacing">
+             <p class="total-label">Total amount</p>
+            <span class="payment-badge">
+              {% if order.financial_status == 'pending' %}
+                Payment due {{ order.created_at | date: "%b %d" | date: "%d" | plus: 10 | date: "%b %d" }}
+              {% else %}
+                {{ order.financial_status }}
+              {% endif %}
+            </span>
+           </div>
+            <p class="total-price">{{ order.total_price | money }}</p>
+          </div>
+          
+          <div class="order-items">
+            <p class="items-label">Items</p>
+            <div class="items-list">
+              {% for item in order.line_items %}
+                <span class="item">{{ item.title }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          
+          <div class="order-actions">
+            {% if order.financial_status == 'pending' %}
+              <a href="{{ order.order_status_url }}" class="btn btn-primary">Pay now</a>
+            {% else %}
+              <button class="btn btn-primary" disabled>Paid</button>
+            {% endif %}
+            {% assign previous_item = order.line_items.first %}
+{% if previous_item %}
+  <button class="btn btn-secondary">Buy again</button>
+{% endif %}
+
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="no-orders">No orders found</p>
+    {% endif %}
+  </div>
+</div>
+      </div>
+
+
+      <!-- Health profile Tab -->
+      <div class="tab-content hidden" id="health-profile-tab">
+       <div class="health-profile-container">
+        <div class="health-grid">
+          <div class="health-card1">
+            <div class="health-header">
+              <p class="health-headings">My details</p>
+              <a href="{{ routes.account_profile_url }}" class="edit-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M3 17h4l10-10-4-4-10 10v4z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+            </div>
+            <div class="health-labels">
+              <label>Address: {{ customer_address }}</label>
+              <label>Email: {{ customer.email }}</label>
+            </div>
+          </div>
+          <div class="health-card2">
+               <div class="health-header">
+              <p class="health-headings">Medications and conditions</p>
+              <a href="{{ routes.account_profile_url }}" class="edit-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M3 17h4l10-10-4-4-10 10v4z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+            </div>
+            <div class="health-labels">
+              <label>Conditions: <p>{{ customer.metafields.custom.conditions.value }}</p></label>
+              <label>Medications: <p>{{ customer.metafields.custom.medications.value }}</p></label>
+              <label>Supplements:<p>{{ customer.metafields.custom.supplements.value }}</p></label>
+              <label>Allergies:<p>{{ customer.metafields.custom.allergies}}</p></label>
+            </div>
+          </div>
+
+          <div class="health-card3">
+             <div class="health-header">
+              <p class="health-headings">My weight loss journey</p>
+              <a href="{{ routes.account_profile_url }}" class="edit-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M3 17h4l10-10-4-4-10 10v4z" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </a>
+            </div>
+            <div class="health-labels">
+              <label>Starting Weight:<p>{{ customer.metafields.custom.starting_weight.value }}</p></label>
+              <label>Goal weight:<p>{{ customer.metafields.custom.goal_weight.value }}</p></label>
+              <label>Height: <p>{{ customer.metafields.custom.height.value }}</p></label>
+            </div>
+          </div>
+        </div>
+       </div>
+      </div>
+
+      <!-- Consultation Tab -->
+      <div class="tab-content hidden" id="consultation-tab">
+       <div class="consultation-block">
+        <div class="consultation-box">
+         <div>
+          <p class="consultation-title">You dont have any consultations yet</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <!-- Logout Tab -->
+      <div class="tab-content hidden " id="log-out-tab">
+        <div class="logout-thing">
+          <h2>Need to log out? Tap the button below to end your session securely</h2>
+          <p class="button"><a style="color:white;" href="{{ routes.account_logout_url }}">Log out</a></p>
+        </div>
+      </div>
+
+    </main> <!-- End dashboard-main -->
+  </div> <!-- End dashboard-layout -->
+</section>
+{% else %}
+  <section class="dashboard-login-prompt" style="text-align:center; margin-top:100px;">
+    <h2>Dashboard Access Restricted</h2>
+    <p style="font-size:16px;">You must <a href="/customer_identity/login?return_to={{ request.path | url_encode }}">Sign in</a> to view your Dashboard.</p>
+  </section>
+{% endif %}
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  
+  // --- 1. Tab Navigation Logic ---
+  const navItems = document.querySelectorAll(".nav-item");
+  const tabs = document.querySelectorAll(".tab-content");
+  const title = document.getElementById("dashboard-title");
+
+  navItems.forEach(item => {
+    item.addEventListener("click", e => {
+      e.preventDefault();
+      // Remove active state
+      navItems.forEach(i => i.classList.remove("active"));
+      item.classList.add("active");
+      // Hide all tabs
+      tabs.forEach(tab => tab.classList.add("hidden"));
+      // Show selected tab
+      const selectedTab = document.getElementById(item.dataset.tab + "-tab");
+      if (selectedTab) selectedTab.classList.remove("hidden");
+      // Update header title
+      title.textContent = item.textContent.trim();
+    });
+  });
+
+  const firstNav = navItems[0];
+if (firstNav) {
+  firstNav.classList.add("active");
+
+  const defaultTab = document.getElementById(firstNav.dataset.tab + "-tab");
+  if (defaultTab) {
+    defaultTab.classList.remove("hidden");
+  }
+
+  // Update heading
+  title.textContent = firstNav.textContent.trim();
+}
+
+  // --- 2. Grid/List View Logic ---
+  const viewBtns = document.querySelectorAll('.view-btn');
+  const ordersGrid = document.querySelector('.orders-tabs-grid'); 
+  
+
+  if(ordersGrid) {
+      viewBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          viewBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          
+          const view = this.dataset.view;
+          if (view === 'list') {
+            // List View: Switch to Flex Column
+            ordersGrid.style.display = 'flex';
+            ordersGrid.style.flexDirection = 'column';
+            ordersGrid.style.gridTemplateColumns = 'none'; // Clear grid styling
+            ordersGrid.classList.add('list-mode');
+          } else {
+            // Grid View: Switch back to Grid
+            ordersGrid.style.display = 'grid';
+            ordersGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(400px, 1fr))';
+            ordersGrid.classList.remove('list-mode');
+          }
+        });
+      });
+  }
+
+  // --- 3. Status Filter Logic (New) ---
+  const statusSelect = document.querySelector('.status-filter');
+  
+  if(statusSelect && ordersGrid) {
+    statusSelect.addEventListener('change', function() {
+      const selectedStatus = this.value.toLowerCase();
+      const cards = ordersGrid.querySelectorAll('.order-card');
+
+      cards.forEach(card => {
+        const cardStatus = card.getAttribute('data-status');
+        
+        // If select is empty (All) or matches card status, show it
+        if (selectedStatus === '' || cardStatus === selectedStatus) {
+           card.style.display = '';
+        } else {
+           card.style.display = 'none';
+        }
+      });
+    });
+  }
+
+});
+</script>
+
+{% schema %}
+{
+  "name": "Dashboard with Sidebar",
+  "settings": [
+    {
+  "type": "color",
+  "id": "sidebar_border_color",
+  "label": "Sidebar Border Color",
+  "default": "#E5E7EB"
+},
+{
+  "type": "color",
+  "id": "sidebar_hover_bg_color",
+  "label": "Sidebar Hover Background",
+  "default": "#F3F4F6"
+},
+
+{
+  "type": "range",
+  "id": "sidebar_padding",
+  "label": "Sidebar Padding",
+  "default": 16,
+  "min": 0,
+  "max": 64,
+  "step": 4
+},
+    {
+      "type": "image_picker",
+      "id": "image_with_text_image",
+      "label": "Logo Image"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand Name",
+      "default": "My Wellness Brand"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tagline",
+      "label": "Show tagline",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "brand_tagline",
+      "label": "Tagline",
+      "default": "Nourish your wellness journey"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Main background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "sidebar_color",
+      "label": "Sidebar background color",
+      "default": "#f7f7f7"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#111111"
+    }
+  ],
+  "blocks": [
+    { "type": "nav_item", "name": "Navigation Item", "settings": [
+        { "type": "text", "id": "label", "label": "Menu Label", "default": "Menu Item" },
+        { "type": "url", "id": "link", "label": "Link URL" },
+        { "type": "image_picker", "id": "image_with_text_image", "label": "Icon"},
+      ]
+    },
+    { "type": "orders", "name": "Orders Section", "settings": [
+        { "type": "text", "id": "section_title", "label": "Section Title", "default": "Your orders" },
+        { "type": "text", "id": "section_description", "label": "Description", "default": "View active and past orders, delivery progress, and next refill dates." },
+        { "type": "text", "id": "button_text", "label": "Button Text", "default": "View details" }
+      ]
+    },
+    { "type": "delivery", "name": "Delivery Status Block", "settings": [
+        { "type": "text", "id": "section_title", "label": "Section Title", "default": "Delivery status" }
+      ]
+    },
+    { "type": "treatments", "name": "Treatments Section", "settings": [
+        { "type": "text", "id": "section_title", "label": "Section Title", "default": "Your treatments" },
+        { "type": "text", "id": "section_description", "label": "Description", "default": "Access your current treatments, dosage reminders, and prescription history." },
+        { "type": "text", "id": "button_text", "label": "Button Text", "default": "Manage Treatments" },
+        { "type": "url", "id": "button_link", "label": "Button Link" }
+      ]
+    },
+    { "type": "pharmacist", "name": "Pharmacist Support Block", "settings": [
+        { "type": "text", "id": "section_title", "label": "Section Title", "default": "Pharmacist support" },
+        { "type": "text", "id": "section_description", "label": "Description", "default": "Schedule your one-on-one session with your pharmacist for guidance or follow-up." },
+        { "type": "text", "id": "button_text", "label": "Button Text", "default": "Book a session" },
+        { "type": "url", "id": "button_link", "label": "Button Link" }
+      ]
+    },
+    { "type": "customer_details", "name": "Customer Details Block", "settings": [
+        { "type": "text", "id": "section_title", "label": "Section Title", "default": "Your details" }
+      ]
+    },
+    { "type": "consultation_cta", "name": "Consultation CTA Block", "settings": [
+        { "type": "text", "id": "section_title", "label": "Section Title", "default": "Need a top-up or a new consultation?" },
+        { "type": "text", "id": "primary_button_text", "label": "Primary Button Text", "default": "Book a consultation" },
+        { "type": "url", "id": "primary_button_link", "label": "Primary Button Link" },
+        { "type": "text", "id": "secondary_button_text", "label": "Secondary Button Text", "default": "Shop treatments" },
+        { "type": "url", "id": "secondary_button_link", "label": "Secondary Button Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dashboard with Sidebar (Right Content)"
+    }
+  ]
+}
+{% endschema %}
